@@ -24,7 +24,7 @@
     /* Mobile App Shell */
     .app-shell {
       width: 100%;
-      max-width: 440px;
+      max-width: 460px;
       background: var(--bg);
       min-height: 100vh;
       display: flex;
@@ -38,7 +38,7 @@
     .login-wrapper {
       min-height: 100vh;
       width: 100%;
-      max-width: 440px;
+      max-width: 460px;
       background: linear-gradient(160deg, #1e3a8a 0%, #2563eb 55%, #f1f5f9 55%);
       padding: 24px 16px;
       display: flex;
@@ -97,27 +97,9 @@
     .login-card {
       background: white;
       border-radius: 18px;
-      padding: 20px 16px;
+      padding: 22px 18px;
       box-shadow: 0 10px 25px rgba(15, 23, 42, 0.14);
     }
-    .demo-pill-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      margin-top: 8px;
-    }
-    .demo-pill {
-      border: 1px solid #cbd5e1;
-      background: #f8fafc;
-      border-radius: 8px;
-      padding: 7px 6px;
-      font-size: 0.74rem;
-      font-weight: 600;
-      color: var(--primary);
-      cursor: pointer;
-      text-align: center;
-    }
-    .demo-pill:hover { background: #eff6ff; border-color: #3b82f6; }
 
     /* Top Header */
     .header {
@@ -160,7 +142,7 @@
       left: 50%;
       transform: translateX(-50%);
       width: 90%;
-      max-width: 410px;
+      max-width: 420px;
       background: #0f172a;
       color: white;
       padding: 12px 16px;
@@ -171,6 +153,35 @@
       border-left: 4px solid var(--accent);
       font-size: 0.85rem;
     }
+
+    /* Principal Sub-Tabs */
+    .p-tab-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+      background: #e2e8f0;
+      padding: 5px;
+      border-radius: 12px;
+    }
+    .p-tab-btn {
+      border: none;
+      background: transparent;
+      padding: 8px 4px;
+      border-radius: 9px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      text-align: center;
+    }
+    .p-tab-btn.active {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 2px 6px rgba(30,58,138,0.25);
+    }
+    .p-sub-section { display: none; }
+    .p-sub-section.active { display: block; }
 
     /* Main Content */
     .content { padding: 16px; flex: 1; }
@@ -184,17 +195,19 @@
       margin-bottom: 14px;
       box-shadow: 0 2px 6px rgba(0,0,0,0.04);
     }
-    .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 6px; }
     .badge {
       font-size: 0.72rem;
       padding: 3px 8px;
       border-radius: 12px;
       font-weight: 600;
+      white-space: nowrap;
     }
     .badge-blue { background: #dbeafe; color: #1e40af; }
     .badge-green { background: #dcfce7; color: #166534; }
     .badge-amber { background: #fef3c7; color: #92400e; }
     .badge-red { background: #fee2e2; color: #991b1b; }
+    .badge-purple { background: #f3e8ff; color: #6b21a8; }
 
     h2 { font-size: 1rem; margin-bottom: 10px; color: var(--primary); }
     p { font-size: 0.86rem; line-height: 1.45; }
@@ -265,16 +278,16 @@
       justify-content: flex-end;
     }
 
-    /* Scrollable large lists for 1500-2000+ records */
+    /* Scrollable large lists */
     .scroll-list {
       max-height: 360px;
       overflow-y: auto;
       padding-right: 2px;
     }
 
-    /* Marks Table */
-    table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 0.84rem; }
-    th, td { padding: 8px; text-align: left; border-bottom: 1px solid #e2e8f0; }
+    /* Tables */
+    table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 0.8rem; }
+    th, td { padding: 7px 6px; text-align: left; border-bottom: 1px solid #e2e8f0; }
     th { background: #f8fafc; color: var(--primary); }
 
     /* Bottom Navigation */
@@ -282,7 +295,7 @@
       position: fixed;
       bottom: 0;
       width: 100%;
-      max-width: 440px;
+      max-width: 460px;
       background: white;
       display: flex;
       border-top: 1px solid #e2e8f0;
@@ -301,13 +314,22 @@
     }
     .nav-item.active { color: var(--primary); font-weight: 700; }
     .nav-icon { font-size: 1.15rem; display: block; margin-bottom: 2px; }
+
+    /* Print / PDF Styles */
+    @media print {
+      body { background: white !important; }
+      .header, .session-bar, .p-tab-bar, .bottom-nav, #toast-banner, .no-print { display: none !important; }
+      .app-shell { max-width: 100% !important; box-shadow: none !important; padding: 0 !important; }
+      .card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; break-inside: avoid; }
+      .scroll-list { max-height: none !important; overflow: visible !important; }
+    }
   </style>
 </head>
 <body>
 
 <div id="toast-banner"></div>
 
-<!-- ================= UNIVERSAL LOGIN SCREEN ================= -->
+<!-- ================= SECURE UNIVERSAL LOGIN SCREEN ================= -->
 <div class="login-wrapper" id="login-screen">
   <div class="login-brand">
     <div class="login-logo-circle">
@@ -320,28 +342,22 @@
   </div>
 
   <div class="login-card">
-    <h2 style="text-align:center; font-size:1.1rem; margin-bottom:4px;">School App Login</h2>
-    <p class="muted" style="text-align:center; margin-bottom:12px;">Enter your Mobile No. / User ID and Password</p>
+    <h2 style="text-align:center; font-size:1.1rem; margin-bottom:4px;">Authorized Portal Login</h2>
+    <p class="muted" style="text-align:center; margin-bottom:14px;">Enter your assigned User ID / Mobile No. and Password</p>
 
     <label class="muted">Mobile No. / Admission No. / Staff ID:</label>
-    <input type="text" id="login-id-input" placeholder="e.g. 9835012345 or T101 or P101 or MD101" />
+    <input type="text" id="login-id-input" placeholder="Enter your assigned ID or Mobile No." autocomplete="off" />
 
     <label class="muted">Password:</label>
-    <input type="password" id="login-pass-input" placeholder="Enter password" />
+    <input type="password" id="login-pass-input" placeholder="Enter your password" />
 
     <p id="login-error-msg" style="color:var(--danger); font-size:0.8rem; margin-bottom:8px; display:none;"></p>
 
-    <button class="btn btn-primary" onclick="handleLogin()">LOGIN</button>
+    <button class="btn btn-primary" onclick="handleLogin()">SECURE LOGIN</button>
 
-    <div style="margin-top:14px; border-top:1px solid #e2e8f0; padding-top:10px;">
-      <p class="muted" style="text-align:center; margin-bottom:4px;"><strong>Quick Test Login (Tap to auto-fill & test):</strong></p>
-      <div class="demo-pill-grid">
-        <button class="demo-pill" onclick="quickLogin('9835012345', 'ups123')">👨‍👩‍👦 Guardian (Aarav)</button>
-        <button class="demo-pill" onclick="quickLogin('T101', 'teach123')">👩‍🏫 Teacher (Shalini)</button>
-        <button class="demo-pill" onclick="quickLogin('P101', 'prin123')">👔 Principal Portal</button>
-        <button class="demo-pill" onclick="quickLogin('MD101', 'admin123')">🏛️ Admin / MD Panel</button>
-      </div>
-    </div>
+    <p class="muted" style="text-align:center; margin-top:12px; font-size:0.74rem;">
+      🔒 Protected Access: Only authorized guardians, teachers, Principal & MD credentials can sign in.
+    </p>
   </div>
 </div>
 
@@ -364,7 +380,7 @@
     </div>
 
     <div class="session-bar">
-      <span id="logged-in-user-label">Logged in: Aarav Kumar</span>
+      <span id="logged-in-user-label">Logged in: User</span>
       <button class="logout-btn" onclick="logoutUser()">Logout</button>
     </div>
   </div>
@@ -376,10 +392,10 @@
     <div id="g-home" class="section active">
       <div class="card">
         <div class="card-header">
-          <strong id="g-profile-header">Aarav Kumar (Adm: 101 | Roll: 12)</strong>
+          <strong id="g-profile-header">Student Profile</strong>
           <span class="badge badge-green" id="today-att-badge">Present • 9:05 AM</span>
         </div>
-        <p class="muted" id="g-guardian-info" style="margin-bottom:8px;">Class: Class 5-A • Guardian: Rajesh Kumar (9835012345)</p>
+        <p class="muted" id="g-guardian-info" style="margin-bottom:8px;">Class & Guardian Info</p>
         <div class="att-grid">
           <div class="att-box"><div class="att-num">22</div><div class="muted">Present</div></div>
           <div class="att-box"><div class="att-num">1</div><div class="muted">Absent</div></div>
@@ -393,7 +409,7 @@
 
     <!-- Tab 2: Homework -->
     <div id="g-homework" class="section">
-      <h2>📚 Daily Class Homework (<span id="hw-class-label">Class 5-A</span>)</h2>
+      <h2>📚 Daily Class Homework (<span id="hw-class-label">Class</span>)</h2>
       <div id="guardian-hw-list"></div>
     </div>
 
@@ -402,16 +418,16 @@
       <h2>💳 Fee Ledger & Payment</h2>
       <div class="card">
         <div class="card-header">
-          <strong id="fee-student-title">Aarav Kumar (Adm: 101)</strong>
-          <span class="badge badge-red" id="fee-status-badge">Due: ₹4,500</span>
+          <strong id="fee-student-title">Student</strong>
+          <span class="badge badge-red" id="fee-status-badge">Due: ₹0</span>
         </div>
         <p class="muted">Due Date: 15th of this month</p>
         <div style="margin: 12px 0; padding: 10px; background: #f8fafc; border-radius: 8px;">
-          <div style="display:flex; justify-content:space-between;"><span>Total Payable:</span><strong id="payable-amount">₹4,500</strong></div>
+          <div style="display:flex; justify-content:space-between;"><span>Total Payable:</span><strong id="payable-amount">₹0</strong></div>
           <div style="display:flex; justify-content:space-between; margin-top:4px;"><span class="muted">Payment Mode:</span><span class="muted" id="payment-mode-text">Full Payment Only</span></div>
         </div>
 
-        <button class="btn btn-success" id="pay-now-btn" onclick="payFee()">Pay ₹4,500 via UPI / Card</button>
+        <button class="btn btn-success" id="pay-now-btn" onclick="payFee()">Pay via UPI / Card</button>
         
         <div id="installment-request-box" style="margin-top: 10px;">
           <button class="btn btn-outline" onclick="requestInstallment()">Request 2-Part Installment</button>
@@ -433,13 +449,13 @@
       <h2>🚌 School Bus & Transport</h2>
       <div class="card">
         <div class="card-header">
-          <strong id="bus-route-title">Route #03 • Barbigha – Sheikhpura</strong>
+          <strong id="bus-route-title">Route</strong>
           <span class="badge badge-green">Active Route</span>
         </div>
-        <p style="margin-bottom:6px;"><strong>Student:</strong> <span id="bus-student-name">Aarav Kumar</span></p>
-        <p style="margin-bottom:6px;"><strong>Bus / Vehicle No:</strong> <span id="bus-vehicle-no">BR-52-P-4120</span></p>
-        <p style="margin-bottom:6px;"><strong>Driver Name:</strong> <span id="bus-driver-name">Manoj Yadav</span></p>
-        <p style="margin-bottom:10px;"><strong>Driver Mobile:</strong> <span id="bus-driver-mobile">9835055555</span></p>
+        <p style="margin-bottom:6px;"><strong>Student:</strong> <span id="bus-student-name">-</span></p>
+        <p style="margin-bottom:6px;"><strong>Bus / Vehicle No:</strong> <span id="bus-vehicle-no">-</span></p>
+        <p style="margin-bottom:6px;"><strong>Driver Name:</strong> <span id="bus-driver-name">-</span></p>
+        <p style="margin-bottom:10px;"><strong>Driver Mobile:</strong> <span id="bus-driver-mobile">-</span></p>
 
         <div style="display:flex; gap:8px;">
           <button class="btn btn-primary" style="flex:1;" onclick="checkLiveBus()">Live Bus Status</button>
@@ -461,8 +477,21 @@
 
   <!-- ================= 2. TEACHER PORTAL ================= -->
   <div class="content" id="teacher-view" style="display:none;">
+    
+    <!-- PRINCIPAL MESSAGES & NOTIFICATIONS INBOX FOR TEACHER -->
+    <div class="card" style="border: 2px solid #2563eb; background: #f8fafc;">
+      <div class="card-header">
+        <h2 style="margin:0;">📨 Principal Messages & Alerts</h2>
+        <span class="badge badge-blue" id="t-unread-msg-badge">0 Unread</span>
+      </div>
+      <p class="muted" style="margin-bottom:8px;">Official instructions & notifications sent by Principal:</p>
+      <div id="teacher-principal-inbox" class="scroll-list" style="max-height:240px;">
+        <p class="muted">No messages from Principal yet.</p>
+      </div>
+    </div>
+
     <div class="card">
-      <h2>✅ Mark Daily Attendance & Direct Call</h2>
+      <h2>✅ Mark Daily Student Attendance & Call</h2>
       <label class="muted">Select Class:</label>
       <select id="t-att-class" onchange="renderAll()"></select>
       <div id="teacher-student-list" class="scroll-list"></div>
@@ -562,81 +591,200 @@
   <!-- ================= 3. PRINCIPAL PORTAL ================= -->
   <div class="content" id="principal-view" style="display:none;">
     
-    <div class="card" style="border: 2px solid #2563eb;">
-      <div class="card-header">
-        <h2 style="margin:0;">👩‍🏫 Assign Class Teacher</h2>
-        <span class="badge badge-blue">Principal Control</span>
-      </div>
-      <p class="muted" style="margin-bottom:8px;">Select a teacher and assign them as Class Teacher for a specific class:</p>
-      
-      <label class="muted">Select Teacher:</label>
-      <select id="p-assign-teacher"></select>
-
-      <label class="muted">Select Class to Assign:</label>
-      <select id="p-assign-class"></select>
-
-      <button class="btn btn-primary" onclick="assignClassFromPrincipal()">Save & Assign Class Teacher</button>
+    <!-- Principal Navigation Tabs -->
+    <div class="p-tab-bar no-print">
+      <button class="p-tab-btn active" onclick="switchPrincipalTab('p-tab-staff', this)">👔 Staff & Leaves</button>
+      <button class="p-tab-btn" onclick="switchPrincipalTab('p-tab-msg', this)">📨 Teacher Msg</button>
+      <button class="p-tab-btn" onclick="switchPrincipalTab('p-tab-att', this)">📊 Attendance</button>
+      <button class="p-tab-btn" onclick="switchPrincipalTab('p-tab-bday', this)">🎂 Birthdays</button>
     </div>
 
-    <div class="card" style="border: 2px solid #f59e0b;">
-      <div class="card-header">
-        <h2 style="margin:0;">📩 Teacher Leave Approvals</h2>
-        <span class="badge badge-amber" id="p-pending-leaves-badge">0 Pending</span>
-      </div>
-      <p class="muted" style="margin-bottom:8px;">Review teacher leave dates, calculated days & remarks to approve or reject.</p>
-      <div id="principal-leave-requests">
-        <p class="muted">No leave requests at the moment.</p>
-      </div>
-    </div>
+    <!-- PRINCIPAL BIRTHDAY ALERT BANNER -->
+    <div id="p-birthday-alert-box" class="card" style="display:none; border:2px solid #9333ea; background:#faf5ff;"></div>
 
-    <div class="card" style="border: 2px solid #1e3a8a;">
-      <div class="card-header">
-        <h2 style="margin:0;">👔 Principal Teacher Attendance Control</h2>
-        <span class="badge badge-blue" id="principal-month-badge">Monthly Register</span>
-      </div>
-      <p class="muted" style="margin-bottom:8px;">
-        Mark arrival (<strong>In</strong>), departure (<strong>Out</strong>), or <strong>Leave</strong>. Monthly duty days & leaves update automatically.
-      </p>
-
-      <div class="summary-grid" style="margin-bottom:10px;">
-        <div class="summary-box" style="background:#f0fdf4; border-color:#bbf7d0;">
-          <div class="muted">In Marked Today</div>
-          <div class="summary-val" style="color:var(--success);" id="p-present-count">0</div>
+    <!-- SUB-TAB 1: STAFF, LEAVES & SCHOOL CONTROLS -->
+    <div id="p-tab-staff" class="p-sub-section active">
+      <div class="card" style="border: 2px solid #2563eb;">
+        <div class="card-header">
+          <h2 style="margin:0;">👩‍🏫 Assign Class Teacher</h2>
+          <span class="badge badge-blue">Principal Control</span>
         </div>
-        <div class="summary-box" style="background:#fef2f2; border-color:#fecaca;">
-          <div class="muted">On Leave Today</div>
-          <div class="summary-val" style="color:var(--danger);" id="p-leave-count">0</div>
+        <p class="muted" style="margin-bottom:8px;">Select a teacher and assign them as Class Teacher for a specific class:</p>
+        
+        <label class="muted">Select Teacher:</label>
+        <select id="p-assign-teacher"></select>
+
+        <label class="muted">Select Class to Assign:</label>
+        <select id="p-assign-class"></select>
+
+        <button class="btn btn-primary" onclick="assignClassFromPrincipal()">Save & Assign Class Teacher</button>
+      </div>
+
+      <div class="card" style="border: 2px solid #f59e0b;">
+        <div class="card-header">
+          <h2 style="margin:0;">📩 Teacher Leave Approvals</h2>
+          <span class="badge badge-amber" id="p-pending-leaves-badge">0 Pending</span>
+        </div>
+        <p class="muted" style="margin-bottom:8px;">Review teacher leave dates, calculated days & remarks to approve or reject.</p>
+        <div id="principal-leave-requests">
+          <p class="muted">No leave requests at the moment.</p>
         </div>
       </div>
 
-      <div id="principal-teacher-list"></div>
-    </div>
+      <div class="card" style="border: 2px solid #1e3a8a;">
+        <div class="card-header">
+          <h2 style="margin:0;">👔 Principal Teacher Attendance Control</h2>
+          <span class="badge badge-blue" id="principal-month-badge">Monthly Register</span>
+        </div>
+        <p class="muted" style="margin-bottom:8px;">
+          Mark arrival (<strong>In</strong>), departure (<strong>Out</strong>), or <strong>Leave</strong>. Monthly duty days & leaves update automatically.
+        </p>
 
-    <div class="card">
-      <h2>🏫 Manage Classes & Subjects</h2>
-      <div style="display:flex; gap:6px; margin-bottom:6px;">
-        <input type="text" id="p-new-class-input" placeholder="New Class (e.g., Class 11-Sci)" style="margin:0;" />
-        <button class="btn btn-primary btn-sm" style="margin:0; white-space:nowrap;" onclick="addNewClass('p-new-class-input')">+ Add Class</button>
+        <div class="summary-grid" style="margin-bottom:10px;">
+          <div class="summary-box" style="background:#f0fdf4; border-color:#bbf7d0;">
+            <div class="muted">In Marked Today</div>
+            <div class="summary-val" style="color:var(--success);" id="p-present-count">0</div>
+          </div>
+          <div class="summary-box" style="background:#fef2f2; border-color:#fecaca;">
+            <div class="muted">On Leave Today</div>
+            <div class="summary-val" style="color:var(--danger);" id="p-leave-count">0</div>
+          </div>
+        </div>
+
+        <div id="principal-teacher-list"></div>
       </div>
-      <div style="display:flex; gap:6px;">
-        <input type="text" id="p-new-subject-input" placeholder="New Subject (e.g., Urdu / Music)" style="margin:0;" />
-        <button class="btn btn-primary btn-sm" style="margin:0; white-space:nowrap;" onclick="addNewSubject('p-new-subject-input')">+ Add Subject</button>
+
+      <div class="card">
+        <h2>🏫 Manage Classes & Subjects</h2>
+        <div style="display:flex; gap:6px; margin-bottom:6px;">
+          <input type="text" id="p-new-class-input" placeholder="New Class (e.g., Class 11-Sci)" style="margin:0;" />
+          <button class="btn btn-primary btn-sm" style="margin:0; white-space:nowrap;" onclick="addNewClass('p-new-class-input')">+ Add Class</button>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <input type="text" id="p-new-subject-input" placeholder="New Subject (e.g., Urdu / Music)" style="margin:0;" />
+          <button class="btn btn-primary btn-sm" style="margin:0; white-space:nowrap;" onclick="addNewSubject('p-new-subject-input')">+ Add Subject</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>📤 Send School-Wide Notice (To Guardians)</h2>
+        <input type="text" id="p-notice-title" placeholder="Title (e.g., Holiday Notice / PTM)" />
+        <textarea id="p-notice-body" rows="2" placeholder="Write message for all guardians..."></textarea>
+        <button class="btn btn-primary" onclick="postNotice('p-notice-title', 'p-notice-body')">Send Guardian Notification</button>
+      </div>
+
+      <div class="card">
+        <h2>📅 Add Holiday / Event to Calendar</h2>
+        <input type="text" id="p-cal-date" placeholder="Date (e.g., 25 Dec 2026)" />
+        <input type="text" id="p-cal-event" placeholder="Event / Holiday Name (e.g., Christmas Holiday)" />
+        <button class="btn btn-primary" onclick="addCalendarEvent('p-cal-date', 'p-cal-event')">Publish to School Calendar</button>
       </div>
     </div>
 
-    <div class="card">
-      <h2>📤 Send School-Wide Notice / Notification</h2>
-      <input type="text" id="p-notice-title" placeholder="Title (e.g., Holiday Notice / PTM)" />
-      <textarea id="p-notice-body" rows="2" placeholder="Write message for all guardians..."></textarea>
-      <button class="btn btn-primary" onclick="postNotice('p-notice-title', 'p-notice-body')">Send Push Notification</button>
+    <!-- SUB-TAB 2: PRINCIPAL TO TEACHER MESSAGE & RECORD SYSTEM -->
+    <div id="p-tab-msg" class="p-sub-section">
+      <div class="card" style="border: 2px solid #2563eb;">
+        <div class="card-header">
+          <h2 style="margin:0;">📨 Send Message to Teachers</h2>
+          <span class="badge badge-blue">Recorded in Cloud</span>
+        </div>
+        <p class="muted" style="margin-bottom:8px;">Send a broadcast notification to <strong>All Teachers</strong> or a private message to a <strong>Specific Teacher</strong>:</p>
+
+        <label class="muted">Send To (Recipient):</label>
+        <select id="p-msg-target"></select>
+
+        <div style="display:flex; gap:8px;">
+          <div style="flex:2;">
+            <label class="muted">Subject / Title:</label>
+            <input type="text" id="p-msg-title" placeholder="e.g. Staff Meeting at 2 PM" />
+          </div>
+          <div style="flex:1;">
+            <label class="muted">Priority:</label>
+            <select id="p-msg-priority">
+              <option value="Normal">Normal</option>
+              <option value="Urgent">Urgent</option>
+            </select>
+          </div>
+        </div>
+
+        <label class="muted">Message / Notification Details:</label>
+        <textarea id="p-msg-body" rows="3" placeholder="Write message or instruction for teacher(s)..."></textarea>
+
+        <button class="btn btn-primary" onclick="sendPrincipalTeacherMessage()">Send & Record Message</button>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 style="margin:0;">🗂️ Sent Teacher Messages Record (<span id="p-sent-msg-count">0</span>)</h2>
+          <button class="btn btn-outline btn-sm no-print" style="margin:0;" onclick="printSectionReport('p-tab-msg', 'Principal Teacher Messages Log')">🖨️ Print / PDF</button>
+        </div>
+        <div id="principal-sent-messages-list" class="scroll-list">
+          <p class="muted">No messages sent to teachers yet.</p>
+        </div>
+      </div>
     </div>
 
-    <div class="card">
-      <h2>📅 Add Holiday / Event to Calendar</h2>
-      <input type="text" id="p-cal-date" placeholder="Date (e.g., 25 Dec 2026)" />
-      <input type="text" id="p-cal-event" placeholder="Event / Holiday Name (e.g., Christmas Holiday)" />
-      <button class="btn btn-primary" onclick="addCalendarEvent('p-cal-date', 'p-cal-event')">Publish to School Calendar</button>
+    <!-- SUB-TAB 3: SCHOOL-WIDE STUDENT ATTENDANCE REPORT (TODAY / 10 DAYS / 15 DAYS) -->
+    <div id="p-tab-att" class="p-sub-section">
+      <div class="card" style="border: 2px solid #16a34a;">
+        <div class="card-header">
+          <h2 style="margin:0;">📊 School Attendance Overview</h2>
+          <span class="badge badge-green" id="p-att-range-badge">Today</span>
+        </div>
+        <p class="muted" style="margin-bottom:8px;">Live student attendance marked by class teachers across all classes:</p>
+
+        <div style="display:flex; gap:6px; margin-bottom:10px;" class="no-print">
+          <button class="btn btn-primary btn-sm" style="flex:1; margin:0;" onclick="setPrincipalAttFilter(1)">Today</button>
+          <button class="btn btn-outline btn-sm" style="flex:1; margin:0;" onclick="setPrincipalAttFilter(10)">Last 10 Days</button>
+          <button class="btn btn-outline btn-sm" style="flex:1; margin:0;" onclick="setPrincipalAttFilter(15)">Last 15 Days</button>
+        </div>
+
+        <div class="summary-grid" style="margin-bottom:10px;">
+          <div class="summary-box" style="background:#f0fdf4; border-color:#bbf7d0;">
+            <div class="muted" id="p-att-pres-label">Total Present</div>
+            <div class="summary-val" style="color:var(--success);" id="p-school-present-total">0</div>
+          </div>
+          <div class="summary-box" style="background:#fef2f2; border-color:#fecaca;">
+            <div class="muted" id="p-att-abs-label">Total Absent</div>
+            <div class="summary-val" style="color:var(--danger);" id="p-school-absent-total">0</div>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <strong style="font-size:0.84rem; color:var(--primary);">Class-Wise & Date-Wise Record</strong>
+          <button class="btn btn-success btn-sm no-print" style="margin:0;" onclick="printSectionReport('p-tab-att', 'Student Attendance Report')">🖨️ Print / Save PDF</button>
+        </div>
+
+        <div id="principal-att-report-container" class="scroll-list"></div>
+      </div>
     </div>
+
+    <!-- SUB-TAB 4: STUDENT BIRTHDAYS (1 DAY BEFORE + TODAY + PRINT/PDF LIST) -->
+    <div id="p-tab-bday" class="p-sub-section">
+      <div class="card" style="border: 2px solid #9333ea;">
+        <div class="card-header">
+          <h2 style="margin:0;">🎂 Student Birthday Alerts & List</h2>
+          <button class="btn btn-success btn-sm no-print" style="margin:0;" onclick="printSectionReport('p-tab-bday', 'Student Birthday List')">🖨️ Print / Save PDF</button>
+        </div>
+        <p class="muted" style="margin-bottom:8px;">Automatic notifications appear <strong>1 Day Before</strong> and on the <strong>Same Day</strong> of a student's birthday.</p>
+
+        <div id="principal-bday-highlights" style="margin-bottom:10px;"></div>
+
+        <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:10px; margin-bottom:10px;" class="no-print">
+          <strong style="font-size:0.82rem; color:var(--primary);">Update / Add Student Date of Birth (DOB):</strong>
+          <label class="muted">Select Student:</label>
+          <select id="p-dob-student-select"></select>
+          <div style="display:flex; gap:6px;">
+            <input type="date" id="p-dob-date-input" style="margin:0;" />
+            <button class="btn btn-primary btn-sm" style="margin:0; white-space:nowrap;" onclick="saveStudentDOBFromPrincipal()">Save DOB</button>
+          </div>
+        </div>
+
+        <strong style="font-size:0.84rem; color:var(--primary);">📋 Complete Student Birthday Register</strong>
+        <div id="principal-all-birthdays-list" class="scroll-list" style="margin-top:6px;"></div>
+      </div>
+    </div>
+
   </div>
 
   <!-- ================= 4. ADMIN / MD VIEW ================= -->
@@ -707,7 +855,7 @@
       </div>
     </div>
 
-    <!-- STAFF & LOGIN MANAGEMENT -->
+    <!-- STAFF & LOGIN MANAGEMENT (WITH SELECT & DELETE OPTION) -->
     <div class="card" style="border: 2px solid #7c3aed;">
       <h2>🔑 Manage Teachers & Principal Logins</h2>
       <p class="muted" style="margin-bottom:6px;">Add or update login ID, Mobile, Role, and Password for Teachers or Principal:</p>
@@ -721,8 +869,8 @@
           </select>
         </div>
         <div style="flex:1;">
-          <label class="muted">Login ID (e.g. T104):</label>
-          <input type="text" id="staff-login-id" placeholder="e.g. T104" />
+          <label class="muted">Login ID (e.g. T104 or P102):</label>
+          <input type="text" id="staff-login-id" placeholder="e.g. T104 or P102" />
         </div>
       </div>
 
@@ -735,17 +883,25 @@
 
       <button class="btn btn-primary" onclick="addOrUpdateStaffAccount()">Save Staff Login Account</button>
 
-      <div style="margin-top:10px; border-top:1px solid #e2e8f0; padding-top:8px;">
-        <strong style="font-size:0.82rem; color:var(--primary);">Active Staff Login Accounts</strong>
+      <!-- DIRECT SELECT & DELETE STAFF ENTRY BOX -->
+      <div style="margin-top:12px; border-top:1px dashed #cbd5e1; padding-top:10px; background:#fef2f2; padding:10px; border-radius:10px;">
+        <strong style="font-size:0.82rem; color:var(--danger);">🗑️ Select & Delete Duplicate / Wrong Staff Entry:</strong>
+        <label class="muted" style="margin-top:4px;">Select Principal or Teacher to Remove:</label>
+        <select id="delete-staff-select" style="margin-bottom:6px;"></select>
+        <button class="btn btn-danger btn-sm" style="width:100%;" onclick="deleteSelectedStaffFromDropdown()">Delete Selected Staff Account</button>
+      </div>
+
+      <div style="margin-top:12px; border-top:1px solid #e2e8f0; padding-top:8px;">
+        <strong style="font-size:0.82rem; color:var(--primary);">Active Staff Login Accounts (<span id="admin-staff-count">0</span>)</strong>
         <div id="admin-staff-accounts-list" style="margin-top:4px;"></div>
       </div>
     </div>
     
     <!-- SAFE BULK UPLOAD FOR 1500-2000+ STUDENTS -->
     <div class="card" style="border: 2px solid #2563eb;">
-      <h2>📂 Bulk Student + Bus/Driver Upload (1,500–2,000+ Safe)</h2>
+      <h2>📂 Bulk Student + Bus + DOB Upload (1,500–2,000+ Safe)</h2>
       <p class="muted" style="margin-bottom:8px;">
-        <strong>11 Columns Order:</strong> Adm. No, Student Name, Class, Roll No, Guardian Name, Mobile, Bus Route, Pending Fee, Bus Number, Driver Name, Driver Mobile
+        <strong>12 Columns Order:</strong> Adm. No, Student Name, Class, Roll No, Guardian Name, Mobile, Bus Route, Pending Fee, Bus Number, Driver Name, Driver Mobile, DOB (YYYY-MM-DD)
       </p>
       
       <input type="file" id="csv-file-input" accept=".xlsx,.xls,.csv,.txt" style="padding:6px;" />
@@ -754,14 +910,14 @@
       <div style="margin-top:12px; border-top:1px solid #e2e8f0; padding-top:10px;">
         <p class="muted" style="margin-bottom:4px;"><strong>Or Paste Rows Directly from Excel / WhatsApp:</strong></p>
         <textarea id="bulk-paste-box" rows="4" placeholder="Example:
-104, Rahul Kumar, Class 6-A, 01, Suresh Prasad, 9835011111, Route #02, 6000, BR-52-P-1102, Mukesh Singh, 9835077777"></textarea>
+104, Rahul Kumar, Class 6-A, 01, Suresh Prasad, 9835011111, Route #02, 6000, BR-52-P-1102, Mukesh Singh, 9835077777, 2015-12-07"></textarea>
         <button class="btn btn-success" onclick="importPastedRows()">Import Pasted Excel Data</button>
       </div>
       <p class="muted" id="bulk-upload-report" style="margin-top:8px;"></p>
     </div>
 
     <div class="card">
-      <h2>📋 Uploaded Students, Fee & Bus Info (<span id="admin-total-students">3</span>)</h2>
+      <h2>📋 Uploaded Students, Fee, DOB & Bus Info (<span id="admin-total-students">3</span>)</h2>
       <input type="text" id="admin-student-filter" placeholder="Search by Adm. No., Name, or Class..." oninput="renderAll()" style="margin-bottom:8px;" />
       <div id="admin-students-list" class="scroll-list"></div>
     </div>
@@ -841,13 +997,15 @@
     if (!upsFirebaseConfig.apiKey.startsWith("PASTE_")) {
       firebase.initializeApp(upsFirebaseConfig);
       window.upsDB = firebase.firestore();
+      if (firebase.firestore && firebase.firestore.setLogLevel) {
+        firebase.firestore.setLogLevel('silent');
+      }
       if (firebase.auth && firebase.auth().signInAnonymously) {
         firebase.auth().signInAnonymously().catch(() => {});
       }
     }
   } catch (e) {}
 
-  // Global safety net so unexpected errors never freeze the UI
   window.onerror = function(msg) {
     try {
       showToast("System guarded an unexpected input: " + (msg || "Check values"));
@@ -855,12 +1013,30 @@
     return true;
   };
 
+  function getTodayISO() {
+    const d = new Date();
+    const yyyy = d.getFullYear();
+    const mm = String(d.getMonth() + 1).padStart(2, '0');
+    const dd = String(d.getDate()).padStart(2, '0');
+    return `${yyyy}-${mm}-${dd}`;
+  }
+
+  function getTomorrowISO() {
+    const d = new Date();
+    d.setDate(d.getDate() + 1);
+    const yyyy = d.getFullYear();
+    const mm = String(d.getMonth() + 1).padStart(2, '0');
+    const dd = String(d.getDate()).padStart(2, '0');
+    return `${yyyy}-${mm}-${dd}`;
+  }
+
   let studentsDB = [
     {
       admNo: "101", name: "Aarav Kumar", cls: "Class 5-A", roll: "12",
       guardian: "Rajesh Kumar", mobile: "9835012345", password: "ups123",
       bus: "Route #03 (Barbigha)", fee: 4500,
       busNo: "BR-52-P-4120", driverName: "Manoj Yadav", driverMobile: "9835055555",
+      dob: "2015-" + getTodayISO().slice(5),
       status: "Present • 9:05 AM", instReq: false, instApp: false,
       result: null
     },
@@ -869,6 +1045,7 @@
       guardian: "Manoj Singh", mobile: "9123456789", password: "ups123",
       bus: "Route #01 (Station Road)", fee: 0,
       busNo: "BR-52-P-1108", driverName: "Sunil Paswan", driverMobile: "9123466666",
+      dob: "2015-" + getTomorrowISO().slice(5),
       status: "Present • 9:02 AM", instReq: false, instApp: false,
       result: null
     },
@@ -877,6 +1054,7 @@
       guardian: "Sunil Prasad", mobile: "9934098765", password: "ups123",
       bus: "Route #02 (College More)", fee: 9000,
       busNo: "BR-52-P-2204", driverName: "Ramesh Chauhan", driverMobile: "9934077777",
+      dob: "2014-08-15",
       status: "Present • 9:10 AM", instReq: false, instApp: false,
       result: null
     }
@@ -891,10 +1069,14 @@
   ];
 
   let teachersDB = [
-    { name: "Shalini Singh", role: "Class 5-A", inTime: "--:--", outTime: "--:--", todayStatus: "None", dutyDays: 4, leaveDays: 0 },
-    { name: "Rakesh Verma", role: "Class 6-A", inTime: "--:--", outTime: "--:--", todayStatus: "None", dutyDays: 4, leaveDays: 1 },
-    { name: "Pooja Kumari", role: "Class 8-A", inTime: "--:--", outTime: "--:--", todayStatus: "None", dutyDays: 3, leaveDays: 1 }
+    { id: "T101", name: "Shalini Singh", role: "Class 5-A", inTime: "--:--", outTime: "--:--", todayStatus: "None", dutyDays: 4, leaveDays: 0 },
+    { id: "T102", name: "Rakesh Verma", role: "Class 6-A", inTime: "--:--", outTime: "--:--", todayStatus: "None", dutyDays: 4, leaveDays: 1 },
+    { id: "T103", name: "Pooja Kumari", role: "Class 8-A", inTime: "--:--", outTime: "--:--", todayStatus: "None", dutyDays: 3, leaveDays: 1 }
   ];
+
+  let principalTeacherMessages = [];
+  let studentAttendanceLogs = {};
+  let principalAttFilterDays = 1;
 
   let currentSession = null;
   let leaveRequests = [];
@@ -950,6 +1132,8 @@
       studentsDB: JSON.stringify(studentsDB),
       staffAccounts: JSON.stringify(staffAccounts),
       teachersDB: JSON.stringify(teachersDB),
+      principalTeacherMessages: JSON.stringify(principalTeacherMessages),
+      studentAttendanceLogs: JSON.stringify(studentAttendanceLogs),
       leaveRequests: JSON.stringify(leaveRequests),
       todayCollections: JSON.stringify(todayCollections),
       schoolClasses: JSON.stringify(schoolClasses),
@@ -960,10 +1144,7 @@
     };
     UPS_STATE_DOC_REF.set(payload, { merge: true })
       .then(() => setCloudBadge("☁️ Cloud Synced • Live"))
-      .catch((err) => {
-        console.warn("Firestore save error:", err);
-        setCloudBadge("⚠️ Offline / Check Internet");
-      });
+      .catch(() => setCloudBadge("⚠️ Offline / Check Internet"));
   }
 
   function upsInitCloudListener() {
@@ -985,6 +1166,8 @@
         if (d.studentsDB) studentsDB = JSON.parse(d.studentsDB);
         if (d.staffAccounts) staffAccounts = JSON.parse(d.staffAccounts);
         if (d.teachersDB) teachersDB = JSON.parse(d.teachersDB);
+        if (d.principalTeacherMessages) principalTeacherMessages = JSON.parse(d.principalTeacherMessages);
+        if (d.studentAttendanceLogs) studentAttendanceLogs = JSON.parse(d.studentAttendanceLogs);
         if (d.leaveRequests) leaveRequests = JSON.parse(d.leaveRequests);
         if (d.todayCollections) todayCollections = JSON.parse(d.todayCollections);
         if (d.schoolClasses) schoolClasses = JSON.parse(d.schoolClasses);
@@ -995,16 +1178,12 @@
 
         populateDropdowns();
         renderAll();
-      } catch (e) {
-        console.warn("Cloud parse warning:", e);
-      }
-    }, (err) => {
-      console.warn("Firestore listen error:", err);
+      } catch (e) {}
+    }, () => {
       setCloudBadge("⚠️ Cloud Sync Offline");
     });
   }
 
-  // Client-side portal lock & session gatekeeper
   function enforcePortalAccess(requiredRoles) {
     if (!currentSession || !currentSession.role) {
       logoutUser();
@@ -1038,12 +1217,6 @@
     if (val === null || val === undefined) return fallback;
     const str = String(val).replace(/[<>]/g, '').trim();
     return str || fallback;
-  }
-
-  function quickLogin(id, pass) {
-    document.getElementById('login-id-input').value = id;
-    document.getElementById('login-pass-input').value = pass;
-    handleLogin();
   }
 
   function handleLogin() {
@@ -1094,7 +1267,7 @@
       return;
     }
 
-    errEl.innerText = "Invalid ID/Mobile or Password. Please try again.";
+    errEl.innerText = "Invalid ID/Mobile or Password. Please contact school admin.";
     errEl.style.display = 'block';
   }
 
@@ -1119,10 +1292,20 @@
         document.getElementById('t-hw-class').value = currentSession.assignedClass;
       }
     }
-    if (role === 'principal') document.getElementById('student-tag').innerText = 'Principal Portal';
+    if (role === 'principal') {
+      document.getElementById('student-tag').innerText = 'Principal Portal';
+    }
     if (role === 'admin') document.getElementById('student-tag').innerText = 'MD / Admin Panel';
 
     renderAll();
+
+    if (role === 'principal') {
+      const bdaySummary = getBirthdayMatches();
+      if (bdaySummary.todayList.length > 0 || bdaySummary.tomorrowList.length > 0) {
+        showToast(`🎂 Birthday Alert: ${bdaySummary.todayList.length} Today, ${bdaySummary.tomorrowList.length} Tomorrow!`);
+        return;
+      }
+    }
     showToast(`Welcome, ${currentSession.name}!`);
   }
 
@@ -1132,6 +1315,138 @@
     document.getElementById('guardian-nav').style.display = 'none';
     document.getElementById('login-screen').style.display = 'flex';
     document.getElementById('login-pass-input').value = '';
+  }
+
+  // ================= PRINCIPAL SUB-TAB & PRINT HANDLERS =================
+  function switchPrincipalTab(subTabId, btn) {
+    if (!enforcePortalAccess(['principal', 'admin'])) return;
+    document.querySelectorAll('.p-sub-section').forEach(el => el.classList.remove('active'));
+    document.getElementById(subTabId).classList.add('active');
+    document.querySelectorAll('.p-tab-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+  }
+
+  function printSectionReport(sectionId, reportTitle) {
+    if (!enforcePortalAccess(['principal', 'admin'])) return;
+    const prevTitle = document.title;
+    document.title = `Usha_Public_School_${reportTitle.replace(/\s+/g, '_')}_${getTodayISO()}`;
+    window.print();
+    setTimeout(() => { document.title = prevTitle; }, 1000);
+  }
+
+  // ================= PRINCIPAL TO TEACHER MESSAGING SYSTEM =================
+  function sendPrincipalTeacherMessage() {
+    if (!enforcePortalAccess(['principal', 'admin'])) return;
+    const targetVal = document.getElementById('p-msg-target').value;
+    const title = safeText(document.getElementById('p-msg-title').value);
+    const priority = document.getElementById('p-msg-priority').value;
+    const body = safeText(document.getElementById('p-msg-body').value);
+
+    if (!title || !body) {
+      return alert("Please enter both Message Title and Details.");
+    }
+
+    let targetLabel = "All Teachers";
+    if (targetVal !== "ALL") {
+      const foundT = staffAccounts.find(a => a.id === targetVal) || teachersDB.find(t => t.id === targetVal);
+      targetLabel = foundT ? `${foundT.name} (${targetVal})` : targetVal;
+    }
+
+    const now = new Date();
+    const dateTimeStr = now.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) +
+      " • " + now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+    principalTeacherMessages.unshift({
+      id: Date.now(),
+      targetId: targetVal,
+      targetLabel,
+      title,
+      body,
+      priority,
+      sentBy: currentSession ? currentSession.name : "Principal",
+      sentAt: dateTimeStr,
+      readBy: []
+    });
+
+    document.getElementById('p-msg-title').value = '';
+    document.getElementById('p-msg-body').value = '';
+    upsSyncSave("principal_teacher_message");
+    renderAll();
+    showToast(`Message sent & recorded for ${targetLabel}!`);
+  }
+
+  function markPrincipalMessageRead(msgId) {
+    if (!enforcePortalAccess(['teacher', 'principal', 'admin'])) return;
+    const msg = principalTeacherMessages.find(m => m.id === msgId);
+    if (!msg || !currentSession) return;
+    const readerTag = `${currentSession.name} (${currentSession.userId})`;
+    if (!msg.readBy) msg.readBy = [];
+    if (!msg.readBy.includes(readerTag)) {
+      msg.readBy.push(readerTag);
+      upsSyncSave("teacher_read_message");
+      renderAll();
+      showToast("Message marked as read.");
+    }
+  }
+
+  // ================= PRINCIPAL ATTENDANCE ANALYTICS (TODAY / 10 DAYS / 15 DAYS) =================
+  function setPrincipalAttFilter(days) {
+    if (!enforcePortalAccess(['principal', 'admin'])) return;
+    principalAttFilterDays = days;
+    renderAll();
+  }
+
+  function getDateListForLastNDays(n) {
+    const dates = [];
+    const base = new Date();
+    for (let i = 0; i < n; i++) {
+      const d = new Date(base);
+      d.setDate(base.getDate() - i);
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const dd = String(d.getDate()).padStart(2, '0');
+      dates.push(`${yyyy}-${mm}-${dd}`);
+    }
+    return dates;
+  }
+
+  // ================= STUDENT BIRTHDAY ENGINE (1 DAY BEFORE + SAME DAY + LIST) =================
+  function normalizeMonthDay(dobStr) {
+    if (!dobStr) return null;
+    const clean = String(dobStr).trim();
+    let m = clean.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})$/);
+    if (m) return `${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}`;
+    m = clean.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})$/);
+    if (m) return `${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`;
+    return null;
+  }
+
+  function getBirthdayMatches() {
+    const todayMD = getTodayISO().slice(5);
+    const tomorrowMD = getTomorrowISO().slice(5);
+    const todayList = [];
+    const tomorrowList = [];
+
+    studentsDB.forEach(s => {
+      const md = normalizeMonthDay(s.dob);
+      if (!md) return;
+      if (md === todayMD) todayList.push(s);
+      if (md === tomorrowMD) tomorrowList.push(s);
+    });
+    return { todayList, tomorrowList };
+  }
+
+  function saveStudentDOBFromPrincipal() {
+    if (!enforcePortalAccess(['principal', 'admin'])) return;
+    const idx = parseInt(document.getElementById('p-dob-student-select').value, 10);
+    const dobVal = document.getElementById('p-dob-date-input').value;
+    if (isNaN(idx) || !studentsDB[idx]) return alert("Please select a student.");
+    if (!dobVal) return alert("Please select Date of Birth.");
+
+    studentsDB[idx].dob = dobVal;
+    upsSyncSave("update_student_dob");
+    renderAll();
+    showToast(`Saved DOB (${dobVal}) for ${studentsDB[idx].name}!`);
   }
 
   function assignClassFromPrincipal() {
@@ -1150,6 +1465,7 @@
     showToast(`Assigned ${teacherName} as Class Teacher of ${assignedCls}!`);
   }
 
+  // ================= ADD, EDIT & DELETE STAFF ACCOUNTS (ADMIN) =================
   function addOrUpdateStaffAccount() {
     if (!enforcePortalAccess('admin')) return;
     const role = document.getElementById('staff-role-select').value;
@@ -1171,12 +1487,14 @@
     }
 
     if (role === 'teacher') {
-      const existingTeacher = teachersDB.find(t => t.name.toLowerCase() === name.toLowerCase());
+      const existingTeacher = teachersDB.find(t => (t.id && t.id.toLowerCase() === id.toLowerCase()) || t.name.toLowerCase() === name.toLowerCase());
       if (existingTeacher) {
+        existingTeacher.id = id;
+        existingTeacher.name = name;
         existingTeacher.role = assignedClass;
       } else {
         teachersDB.push({
-          name, role: assignedClass, inTime: "--:--", outTime: "--:--",
+          id, name, role: assignedClass, inTime: "--:--", outTime: "--:--",
           todayStatus: "None", dutyDays: 0, leaveDays: 0
         });
       }
@@ -1191,6 +1509,38 @@
     upsSyncSave("staff_account_update");
     renderAll();
     showToast(`Saved ${role.toUpperCase()} login: ${name} (ID: ${id})`);
+  }
+
+  function removeStaffById(staffId) {
+    if (!enforcePortalAccess('admin')) return;
+    const target = staffAccounts.find(a => a.id === staffId);
+    if (!target) return alert("Staff account not found.");
+    if (target.role === 'admin' && target.id === 'MD101') {
+      return alert("Primary MD/Admin account (MD101) cannot be deleted.");
+    }
+
+    const ok = confirm(`Are you sure you want to delete ${target.name} (${target.id} • ${target.role.toUpperCase()})?`);
+    if (!ok) return;
+
+    staffAccounts = staffAccounts.filter(a => a.id !== staffId);
+    if (target.role === 'teacher') {
+      teachersDB = teachersDB.filter(t =>
+        !(t.id && t.id.toLowerCase() === staffId.toLowerCase()) &&
+        t.name.toLowerCase() !== target.name.toLowerCase()
+      );
+    }
+
+    upsSyncSave("delete_staff_account");
+    renderAll();
+    showToast(`Deleted ${target.name} (${staffId}) from staff accounts.`);
+  }
+
+  function deleteSelectedStaffFromDropdown() {
+    if (!enforcePortalAccess('admin')) return;
+    const sel = document.getElementById('delete-staff-select');
+    const staffId = sel ? sel.value : '';
+    if (!staffId) return alert("Please select a staff member to delete.");
+    removeStaffById(staffId);
   }
 
   function computeLeaveDays(fromStr, toStr, leaveType) {
@@ -1445,11 +1795,13 @@
         const busNo = safeText(cleanParts[8], "Not Assigned");
         const driverName = safeText(cleanParts[9], "Not Assigned");
         const driverMobile = safeText(cleanParts[10], "N/A");
+        const dob = safeText(cleanParts[11], "");
 
         newStudents.push({
           admNo, name, cls, roll, guardian, mobile, password: "ups123", bus,
           fee: feeVal,
           busNo, driverName, driverMobile,
+          dob,
           status: "Present • 9:00 AM",
           instReq: false,
           instApp: false,
@@ -1604,7 +1956,7 @@
       document.getElementById('t-hw-subject').value = prevSub;
     }
 
-    const todayISO = new Date().toISOString().split('T')[0];
+    const todayISO = getTodayISO();
     if (!document.getElementById('t-leave-from').value) {
       document.getElementById('t-leave-from').value = todayISO;
     }
@@ -1643,7 +1995,7 @@
     banner.innerHTML = `<strong>🔔 Usha Public School:</strong> ${safeText(msg)}`;
     banner.style.display = 'block';
     clearTimeout(window._toastTimer);
-    window._toastTimer = setTimeout(() => { banner.style.display = 'none'; }, 4000);
+    window._toastTimer = setTimeout(() => { banner.style.display = 'none'; }, 4200);
   }
 
   function switchTab(tabId, btn) {
@@ -1665,6 +2017,11 @@
       `<option value="${i}">[Adm: ${s.admNo}] ${s.name} (${s.cls})</option>`
     ).join('');
 
+    const prevDobIdx = parseInt(document.getElementById('p-dob-student-select').value, 10) || 0;
+    document.getElementById('p-dob-student-select').innerHTML = resListSlice.map((s, i) =>
+      `<option value="${i}" ${i === prevDobIdx ? 'selected' : ''}>[Adm: ${s.admNo}] ${s.name} (${s.cls}) ${s.dob ? '• DOB: ' + s.dob : ''}</option>`
+    ).join('');
+
     const defaultTeacherName = (currentSession && currentSession.role === 'teacher')
       ? currentSession.name
       : document.getElementById('t-leave-teacher').value;
@@ -1678,6 +2035,182 @@
       `<option value="${t.name}" ${t.name === prevPAssignTeacher ? 'selected' : ''}>${t.name} (Current: ${t.role})</option>`
     ).join('');
 
+    const prevPMsgTarget = document.getElementById('p-msg-target').value || "ALL";
+    const teacherAccountOptions = staffAccounts
+      .filter(a => a.role === 'teacher')
+      .map(a => `<option value="${a.id}" ${a.id === prevPMsgTarget ? 'selected' : ''}>Specific Teacher: ${a.name} (${a.id} • ${a.assignedClass})</option>`)
+      .join('');
+    document.getElementById('p-msg-target').innerHTML =
+      `<option value="ALL" ${prevPMsgTarget === 'ALL' ? 'selected' : ''}>📢 All Teachers (Broadcast to Every Teacher)</option>` +
+      teacherAccountOptions;
+
+    document.getElementById('p-sent-msg-count').innerText = principalTeacherMessages.length;
+    const pSentEl = document.getElementById('principal-sent-messages-list');
+    if (principalTeacherMessages.length === 0) {
+      pSentEl.innerHTML = `<p class="muted">No messages sent to teachers yet.</p>`;
+    } else {
+      pSentEl.innerHTML = principalTeacherMessages.map(m => `
+        <div class="student-row" style="align-items:flex-start;">
+          <div style="flex:1;">
+            <strong>${m.title}</strong>
+            <span class="badge ${m.priority === 'Urgent' ? 'badge-red' : 'badge-blue'}">${m.priority}</span>
+            <span class="badge badge-purple">${m.targetLabel}</span>
+            <p style="margin-top:4px;">${m.body}</p>
+            <div class="muted" style="margin-top:3px;">Sent: ${m.sentAt} • Read by: <strong>${(m.readBy && m.readBy.length > 0) ? m.readBy.join(', ') : 'Not read yet'}</strong></div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    const myStaffId = currentSession ? currentSession.userId : "";
+    const myReaderTag = currentSession ? `${currentSession.name} (${currentSession.userId})` : "";
+    const relevantTeacherMsgs = principalTeacherMessages.filter(m =>
+      m.targetId === "ALL" || m.targetId.toLowerCase() === myStaffId.toLowerCase()
+    );
+    const unreadCount = relevantTeacherMsgs.filter(m => !(m.readBy || []).includes(myReaderTag)).length;
+    document.getElementById('t-unread-msg-badge').innerText = `${unreadCount} Unread`;
+
+    const tInboxEl = document.getElementById('teacher-principal-inbox');
+    if (relevantTeacherMsgs.length === 0) {
+      tInboxEl.innerHTML = `<p class="muted">No messages from Principal yet.</p>`;
+    } else {
+      tInboxEl.innerHTML = relevantTeacherMsgs.map(m => {
+        const isRead = (m.readBy || []).includes(myReaderTag);
+        return `
+          <div class="student-row" style="align-items:flex-start;">
+            <div style="flex:1;">
+              <strong>${m.title}</strong>
+              <span class="badge ${m.targetId === 'ALL' ? 'badge-blue' : 'badge-purple'}">${m.targetId === 'ALL' ? 'All Teachers' : 'Direct to You'}</span>
+              ${m.priority === 'Urgent' ? `<span class="badge badge-red">Urgent</span>` : ''}
+              <p style="margin-top:4px;">${m.body}</p>
+              <div class="muted" style="margin-top:3px;">From ${m.sentBy} • ${m.sentAt}</div>
+            </div>
+            <div>
+              ${isRead
+                ? `<span class="badge badge-green">✓ Read</span>`
+                : `<button class="btn btn-primary btn-sm" style="margin:0;" onclick="markPrincipalMessageRead(${m.id})">Mark Read</button>`
+              }
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    const datesWindow = getDateListForLastNDays(principalAttFilterDays);
+    const todayStr = getTodayISO();
+    document.getElementById('p-att-range-badge').innerText =
+      principalAttFilterDays === 1 ? `Today (${todayStr})` : `Last ${principalAttFilterDays} Days`;
+    document.getElementById('p-att-pres-label').innerText =
+      principalAttFilterDays === 1 ? "Present Today" : `Present (${principalAttFilterDays}d Entries)`;
+    document.getElementById('p-att-abs-label').innerText =
+      principalAttFilterDays === 1 ? "Absent Today" : `Absent (${principalAttFilterDays}d Entries)`;
+
+    let totalPresCount = 0;
+    let totalAbsCount = 0;
+    let classSummaryMap = {};
+    let dateRowsHtml = "";
+
+    datesWindow.forEach(dStr => {
+      const dayBucket = studentAttendanceLogs[dStr] || {};
+      const entries = Object.values(dayBucket);
+
+      if (dStr === todayStr && entries.length === 0) {
+        studentsDB.forEach(s => {
+          const isAbs = (s.status || "").startsWith("Absent");
+          if (isAbs) totalAbsCount++;
+          else totalPresCount++;
+
+          if (!classSummaryMap[s.cls]) classSummaryMap[s.cls] = { present: 0, absent: 0 };
+          if (isAbs) classSummaryMap[s.cls].absent++;
+          else classSummaryMap[s.cls].present++;
+        });
+      } else {
+        entries.forEach(rec => {
+          const isAbs = rec.status === "Absent";
+          if (isAbs) totalAbsCount++;
+          else totalPresCount++;
+
+          if (!classSummaryMap[rec.cls]) classSummaryMap[rec.cls] = { present: 0, absent: 0 };
+          if (isAbs) classSummaryMap[rec.cls].absent++;
+          else classSummaryMap[rec.cls].present++;
+
+          dateRowsHtml += `
+            <tr>
+              <td>${dStr}</td>
+              <td>[Adm: ${rec.admNo}] ${rec.name}</td>
+              <td>${rec.cls}</td>
+              <td><span class="badge ${isAbs ? 'badge-red' : 'badge-green'}">${rec.status}</span></td>
+            </tr>
+          `;
+        });
+      }
+    });
+
+    document.getElementById('p-school-present-total').innerText = totalPresCount;
+    document.getElementById('p-school-absent-total').innerText = totalAbsCount;
+
+    const classKeys = Object.keys(classSummaryMap);
+    const classBreakdownTable = classKeys.length > 0 ? `
+      <table style="margin-bottom:10px;">
+        <tr><th>Class</th><th>Present</th><th>Absent</th><th>Total</th></tr>
+        ${classKeys.map(c => {
+          const item = classSummaryMap[c];
+          return `<tr><td><strong>${c}</strong></td><td style="color:var(--success); font-weight:700;">${item.present}</td><td style="color:var(--danger); font-weight:700;">${item.absent}</td><td>${item.present + item.absent}</td></tr>`;
+        }).join('')}
+      </table>
+    ` : `<p class="muted">No attendance records found for this date window.</p>`;
+
+    const detailedLogTable = dateRowsHtml ? `
+      <strong style="font-size:0.8rem; color:var(--primary);">Detailed Student Attendance Log (${datesWindow[datesWindow.length - 1]} to ${todayStr})</strong>
+      <table>
+        <tr><th>Date</th><th>Student</th><th>Class</th><th>Status</th></tr>
+        ${dateRowsHtml}
+      </table>
+    ` : `<p class="muted">Tip: Whenever any Class Teacher marks Present/Absent, date-wise history for 10 & 15 days automatically logs here.</p>`;
+
+    document.getElementById('principal-att-report-container').innerHTML = classBreakdownTable + detailedLogTable;
+
+    const { todayList, tomorrowList } = getBirthdayMatches();
+    const alertBannerBox = document.getElementById('p-birthday-alert-box');
+    const bdayHighlightsEl = document.getElementById('principal-bday-highlights');
+
+    if (todayList.length > 0 || tomorrowList.length > 0) {
+      let alertHtml = `<div class="card-header"><strong style="color:#6b21a8;">🎂 Birthday Reminders (Today & Tomorrow)</strong><span class="badge badge-purple">Live Alert</span></div>`;
+      if (todayList.length > 0) {
+        alertHtml += `<p style="margin-bottom:4px;"><strong>🎉 Today's Birthday (${getTodayISO()}):</strong> ${todayList.map(s => `${s.name} (${s.cls}, Adm: ${s.admNo})`).join(', ')}</p>`;
+      }
+      if (tomorrowList.length > 0) {
+        alertHtml += `<p><strong>⏰ Tomorrow's Birthday (${getTomorrowISO()} - 1 Day Prior Alert):</strong> ${tomorrowList.map(s => `${s.name} (${s.cls}, Adm: ${s.admNo})`).join(', ')}</p>`;
+      }
+      alertBannerBox.innerHTML = alertHtml;
+      alertBannerBox.style.display = 'block';
+      bdayHighlightsEl.innerHTML = alertHtml;
+    } else {
+      alertBannerBox.style.display = 'none';
+      bdayHighlightsEl.innerHTML = `<p class="muted">No student birthdays scheduled for today or tomorrow.</p>`;
+    }
+
+    const studentsWithDob = studentsDB.filter(s => s.dob);
+    const allBdayEl = document.getElementById('principal-all-birthdays-list');
+    if (studentsWithDob.length === 0) {
+      allBdayEl.innerHTML = `<p class="muted">No student DOB added yet. Select a student above or upload DOB in Excel.</p>`;
+    } else {
+      const todayMD = getTodayISO().slice(5);
+      const tomorrowMD = getTomorrowISO().slice(5);
+      allBdayEl.innerHTML = `
+        <table>
+          <tr><th>Adm</th><th>Student Name</th><th>Class</th><th>DOB</th><th>Alert</th></tr>
+          ${studentsWithDob.map(s => {
+            const md = normalizeMonthDay(s.dob);
+            let tag = `<span class="badge badge-blue">Upcoming</span>`;
+            if (md === todayMD) tag = `<span class="badge badge-green">🎉 Today</span>`;
+            else if (md === tomorrowMD) tag = `<span class="badge badge-amber">⏰ Tomorrow</span>`;
+            return `<tr><td>${s.admNo}</td><td><strong>${s.name}</strong></td><td>${s.cls}</td><td>${s.dob}</td><td>${tag}</td></tr>`;
+          }).join('')}
+        </table>
+      `;
+    }
+
     const prevClerkIdx = parseInt(document.getElementById('clerk-student-select').value, 10);
     const clerkTargetIdx = (!isNaN(prevClerkIdx) && studentsDB[prevClerkIdx]) ? prevClerkIdx : activeStudentIdx;
     document.getElementById('clerk-student-select').innerHTML = resListSlice.map((s, i) =>
@@ -1685,14 +2218,30 @@
     ).join('');
     syncClerkStudentPreview();
 
-    document.getElementById('admin-staff-accounts-list').innerHTML = staffAccounts.map(acc => `
-      <div class="student-row">
-        <div>
-          <strong>${acc.name}</strong> <span class="badge ${acc.role === 'admin' ? 'badge-red' : acc.role === 'principal' ? 'badge-amber' : 'badge-blue'}">${acc.role.toUpperCase()}</span>
-          <div class="muted">ID: <strong>${acc.id}</strong> • Class: <strong>${acc.assignedClass}</strong> • Pass: <strong>${acc.password}</strong></div>
+    const deletableStaff = staffAccounts.filter(acc => !(acc.role === 'admin' && acc.id === 'MD101'));
+    const prevDelId = document.getElementById('delete-staff-select').value;
+    document.getElementById('delete-staff-select').innerHTML = deletableStaff.length > 0
+      ? deletableStaff.map(acc =>
+          `<option value="${acc.id}" ${acc.id === prevDelId ? 'selected' : ''}>[${acc.role.toUpperCase()}] ${acc.name} — ID: ${acc.id} (${acc.assignedClass})</option>`
+        ).join('')
+      : `<option value="">No removable staff accounts</option>`;
+
+    document.getElementById('admin-staff-count').innerText = staffAccounts.length;
+    document.getElementById('admin-staff-accounts-list').innerHTML = staffAccounts.map(acc => {
+      const canDelete = !(acc.role === 'admin' && acc.id === 'MD101');
+      return `
+        <div class="student-row">
+          <div>
+            <strong>${acc.name}</strong> <span class="badge ${acc.role === 'admin' ? 'badge-red' : acc.role === 'principal' ? 'badge-amber' : 'badge-blue'}">${acc.role.toUpperCase()}</span>
+            <div class="muted">ID: <strong>${acc.id}</strong> • Class: <strong>${acc.assignedClass}</strong> • Pass: <strong>${acc.password}</strong></div>
+          </div>
+          ${canDelete
+            ? `<button class="btn btn-danger btn-sm" style="margin:0;" onclick="removeStaffById('${acc.id}')">Delete</button>`
+            : `<span class="badge badge-green">Primary MD</span>`
+          }
         </div>
-      </div>
-    `).join('');
+      `;
+    }).join('');
 
     const tLeaveList = document.getElementById('teacher-leave-status-list');
     if (leaveRequests.length === 0) {
@@ -1972,8 +2521,8 @@
       <div class="student-row">
         <div>
           <strong>[Adm: ${s.admNo}] ${s.name} (${s.cls})</strong>
-          <div class="muted">Mob: ${s.mobile} • Pass: ${s.password || 'ups123'} • ${s.bus}</div>
-          <div class="muted">Bus: ${s.busNo} • Driver: ${s.driverName} (${s.driverMobile})</div>
+          <div class="muted">Mob: ${s.mobile} • Pass: ${s.password || 'ups123'} ${s.dob ? '• DOB: ' + s.dob : ''}</div>
+          <div class="muted">${s.bus} • Bus: ${s.busNo} • Driver: ${s.driverName}</div>
         </div>
         <div style="text-align:right;">
           <span class="badge ${s.fee > 0 ? 'badge-red' : 'badge-green'}">${s.fee > 0 ? 'Due: ' + formatINR(s.fee) : 'Paid'}</span>
@@ -1999,10 +2548,25 @@
   function markStudentAtt(idx, status) {
     if (!enforcePortalAccess(['teacher', 'principal', 'admin'])) return;
     if (!studentsDB[idx]) return;
-    studentsDB[idx].status = status === 'Present' ? 'Present • Just now' : 'Absent • Marked Today';
+    const st = studentsDB[idx];
+    const todayStr = getTodayISO();
+    const timeNow = getCurrentTimeStr();
+
+    st.status = status === 'Present' ? `Present • ${timeNow}` : `Absent • Marked Today`;
+
+    if (!studentAttendanceLogs[todayStr]) studentAttendanceLogs[todayStr] = {};
+    studentAttendanceLogs[todayStr][st.admNo] = {
+      admNo: st.admNo,
+      name: st.name,
+      cls: st.cls,
+      status: status,
+      time: timeNow,
+      markedBy: currentSession ? currentSession.name : "Teacher"
+    };
+
     upsSyncSave("student_attendance");
     renderAll();
-    showToast(`Alert sent to ${studentsDB[idx].guardian} (${studentsDB[idx].mobile}): ${studentsDB[idx].name} marked ${status}.`);
+    showToast(`Alert sent to ${st.guardian} (${st.mobile}): ${st.name} marked ${status}.`);
   }
 
   function postHomeworkFromTeacher() {
