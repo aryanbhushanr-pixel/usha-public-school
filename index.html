@@ -20,8 +20,7 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
     body { background: var(--bg); color: var(--text); display: flex; justify-content: center; min-height: 100vh; }
-    
-    /* Mobile App Shell */
+
     .app-shell {
       width: 100%;
       max-width: 460px;
@@ -34,7 +33,6 @@
       padding-bottom: 76px;
     }
 
-    /* Login Screen */
     .login-wrapper {
       min-height: 100vh;
       width: 100%;
@@ -101,7 +99,6 @@
       box-shadow: 0 10px 25px rgba(15, 23, 42, 0.14);
     }
 
-    /* Top Header */
     .header {
       background: linear-gradient(135deg, #1e3a8a, #2563eb);
       color: white;
@@ -113,7 +110,7 @@
     .header-brand-left { display: flex; align-items: center; gap: 10px; }
     .school-title h1 { font-size: 1.08rem; font-weight: 700; }
     .school-title p { font-size: 0.74rem; opacity: 0.9; }
-    
+
     .session-bar {
       display: flex;
       justify-content: space-between;
@@ -135,7 +132,6 @@
       cursor: pointer;
     }
 
-    /* Push Notification Banner */
     #toast-banner {
       position: fixed;
       top: 12px;
@@ -149,12 +145,33 @@
       border-radius: 12px;
       box-shadow: 0 8px 20px rgba(0,0,0,0.25);
       display: none;
-      z-index: 1000;
+      z-index: 1500;
       border-left: 4px solid var(--accent);
       font-size: 0.85rem;
     }
 
-    /* Principal Sub-Tabs */
+    /* Guardian Center Fee Pop-up Modal */
+    #guardian-fee-popup-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.68);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .guardian-popup-card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 380px;
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.32);
+      border-top: 5px solid var(--danger);
+      text-align: center;
+    }
+
     .p-tab-bar {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -183,7 +200,6 @@
     .p-sub-section { display: none; }
     .p-sub-section.active { display: block; }
 
-    /* Main Content */
     .content { padding: 16px; flex: 1; }
     .section { display: none; }
     .section.active { display: block; }
@@ -213,7 +229,6 @@
     p { font-size: 0.86rem; line-height: 1.45; }
     .muted { color: var(--muted); font-size: 0.78rem; }
 
-    /* Forms & Buttons */
     input, textarea, select {
       width: 100%;
       padding: 10px;
@@ -243,7 +258,6 @@
     .btn-outline { background: transparent; border: 1px solid var(--primary); color: var(--primary); }
     .btn-sm { padding: 5px 8px; font-size: 0.72rem; width: auto; }
 
-    /* Grid Boxes */
     .att-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; margin-top: 8px; }
     .att-box { background: #f8fafc; padding: 10px; border-radius: 10px; border: 1px solid #e2e8f0; }
     .att-num { font-size: 1.15rem; font-weight: 700; color: var(--primary); }
@@ -260,7 +274,6 @@
     .marks-input-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
     .marks-input-grid input { margin: 2px 0 0 0; padding: 8px; }
 
-    /* Rows */
     .student-row {
       display: flex;
       justify-content: space-between;
@@ -278,19 +291,16 @@
       justify-content: flex-end;
     }
 
-    /* Scrollable large lists */
     .scroll-list {
       max-height: 360px;
       overflow-y: auto;
       padding-right: 2px;
     }
 
-    /* Tables */
     table { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: 0.8rem; }
     th, td { padding: 7px 6px; text-align: left; border-bottom: 1px solid #e2e8f0; }
     th { background: #f8fafc; color: var(--primary); }
 
-    /* Bottom Navigation */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -315,10 +325,9 @@
     .nav-item.active { color: var(--primary); font-weight: 700; }
     .nav-icon { font-size: 1.15rem; display: block; margin-bottom: 2px; }
 
-    /* Print / PDF Styles */
     @media print {
       body { background: white !important; }
-      .header, .session-bar, .p-tab-bar, .bottom-nav, #toast-banner, .no-print { display: none !important; }
+      .header, .session-bar, .p-tab-bar, .bottom-nav, #toast-banner, #guardian-fee-popup-backdrop, .no-print { display: none !important; }
       .app-shell { max-width: 100% !important; box-shadow: none !important; padding: 0 !important; }
       .card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; break-inside: avoid; }
       .scroll-list { max-height: none !important; overflow: visible !important; }
@@ -328,6 +337,21 @@
 <body>
 
 <div id="toast-banner"></div>
+
+<!-- ================= GUARDIAN CENTER FEE DUE POP-UP ================= -->
+<div id="guardian-fee-popup-backdrop">
+  <div class="guardian-popup-card">
+    <span class="badge badge-red" style="margin-bottom:8px; display:inline-block;">💳 Fee Payment Reminder</span>
+    <h2 id="g-popup-title" style="margin-bottom:6px; color:#0f172a;">Pending Fee Alert</h2>
+    <p id="g-popup-student" class="muted" style="margin-bottom:8px;"></p>
+    <div style="background:#fef2f2; border:1px solid #fecaca; border-radius:10px; padding:10px; margin-bottom:10px;">
+      <div class="muted">Remaining Due Amount</div>
+      <div id="g-popup-due" style="font-size:1.35rem; font-weight:800; color:#dc2626;">₹0</div>
+    </div>
+    <p id="g-popup-msg" style="margin-bottom:14px; font-size:0.88rem;"></p>
+    <button class="btn btn-primary" onclick="closeGuardianFeePopup()">Okay, Samajh Gaya</button>
+  </div>
+</div>
 
 <!-- ================= SECURE UNIVERSAL LOGIN SCREEN ================= -->
 <div class="login-wrapper" id="login-screen">
@@ -356,14 +380,13 @@
     <button class="btn btn-primary" onclick="handleLogin()">SECURE LOGIN</button>
 
     <p class="muted" style="text-align:center; margin-top:12px; font-size:0.74rem;">
-      🔒 Protected Access: Only authorized guardians, teachers, Principal & MD credentials can sign in.
+      🔒 Protected Access: Only authorized guardians, teachers, Accounts, Principal & MD credentials can sign in.
     </p>
   </div>
 </div>
 
 <!-- ================= MAIN APP SHELL (SHOWN AFTER LOGIN) ================= -->
 <div class="app-shell" id="main-app-shell" style="display:none;">
-  <!-- Header -->
   <div class="header">
     <div class="header-top">
       <div class="header-brand-left">
@@ -387,8 +410,6 @@
 
   <!-- ================= 1. GUARDIAN VIEW ================= -->
   <div class="content" id="guardian-view" style="display:none;">
-    
-    <!-- Tab 1: Home -->
     <div id="g-home" class="section active">
       <div class="card">
         <div class="card-header">
@@ -407,13 +428,11 @@
       <div id="guardian-notices-list"></div>
     </div>
 
-    <!-- Tab 2: Homework -->
     <div id="g-homework" class="section">
       <h2>📚 Daily Class Homework (<span id="hw-class-label">Class</span>)</h2>
       <div id="guardian-hw-list"></div>
     </div>
 
-    <!-- Tab 3: Fee Payment -->
     <div id="g-fees" class="section">
       <h2>💳 Fee Ledger & Payment</h2>
       <div class="card">
@@ -424,11 +443,11 @@
         <p class="muted">Due Date: 15th of this month</p>
         <div style="margin: 12px 0; padding: 10px; background: #f8fafc; border-radius: 8px;">
           <div style="display:flex; justify-content:space-between;"><span>Total Payable:</span><strong id="payable-amount">₹0</strong></div>
-          <div style="display:flex; justify-content:space-between; margin-top:4px;"><span class="muted">Payment Mode:</span><span class="muted" id="payment-mode-text">Full Payment Only</span></div>
+          <div style="display:flex; justify-content:space-between; margin-top:4px;"><span class="muted">Payment Mode:</span><span class="muted" id="payment-mode-text">Pay at School Counter / Admin Entry</span></div>
         </div>
 
-        <button class="btn btn-success" id="pay-now-btn" onclick="payFee()">Pay via UPI / Card</button>
-        
+        <button class="btn btn-success" id="pay-now-btn" onclick="payFee()" disabled style="opacity:0.6; cursor:not-allowed;">Online Payment (Gateway Soon)</button>
+
         <div id="installment-request-box" style="margin-top: 10px;">
           <button class="btn btn-outline" onclick="requestInstallment()">Request 2-Part Installment</button>
         </div>
@@ -444,7 +463,6 @@
       </div>
     </div>
 
-    <!-- Tab 4: Bus / Transport -->
     <div id="g-transport" class="section">
       <h2>🚌 School Bus & Transport</h2>
       <div class="card">
@@ -464,7 +482,6 @@
       </div>
     </div>
 
-    <!-- Tab 5: Results & Calendar -->
     <div id="g-academics" class="section">
       <h2>📊 Exam Results</h2>
       <div id="guardian-result-container"></div>
@@ -472,13 +489,10 @@
       <h2>📅 School Calendar & Holidays</h2>
       <div id="calendar-list"></div>
     </div>
-
   </div>
 
   <!-- ================= 2. TEACHER PORTAL ================= -->
   <div class="content" id="teacher-view" style="display:none;">
-    
-    <!-- PRINCIPAL MESSAGES & NOTIFICATIONS INBOX FOR TEACHER -->
     <div class="card" style="border: 2px solid #2563eb; background: #f8fafc;">
       <div class="card-header">
         <h2 style="margin:0;">📨 Principal Messages & Alerts</h2>
@@ -501,15 +515,14 @@
       <h2>📝 Assign Class Homework</h2>
       <label class="muted">Select Class:</label>
       <select id="t-hw-class"></select>
-      
+
       <label class="muted">Select Subject:</label>
       <select id="t-hw-subject"></select>
-      
+
       <textarea id="t-hw-desc" rows="2" placeholder="Write today's homework..."></textarea>
       <button class="btn btn-primary" onclick="postHomeworkFromTeacher()">Send Homework to Guardians</button>
     </div>
 
-    <!-- TEACHER LEAVE APPLICATION -->
     <div class="card" style="border: 1.5px solid #f59e0b;">
       <h2>🗓️ Apply for Leave</h2>
       <p class="muted" style="margin-bottom:6px;">Select <strong>From</strong> & <strong>To</strong> dates to calculate days. <strong>Remarks are mandatory.</strong></p>
@@ -590,8 +603,6 @@
 
   <!-- ================= 3. PRINCIPAL PORTAL ================= -->
   <div class="content" id="principal-view" style="display:none;">
-    
-    <!-- Principal Navigation Tabs -->
     <div class="p-tab-bar no-print">
       <button class="p-tab-btn active" onclick="switchPrincipalTab('p-tab-staff', this)">👔 Staff & Leaves</button>
       <button class="p-tab-btn" onclick="switchPrincipalTab('p-tab-msg', this)">📨 Teacher Msg</button>
@@ -599,10 +610,8 @@
       <button class="p-tab-btn" onclick="switchPrincipalTab('p-tab-bday', this)">🎂 Birthdays</button>
     </div>
 
-    <!-- PRINCIPAL BIRTHDAY ALERT BANNER -->
     <div id="p-birthday-alert-box" class="card" style="display:none; border:2px solid #9333ea; background:#faf5ff;"></div>
 
-    <!-- SUB-TAB 1: STAFF, LEAVES & SCHOOL CONTROLS -->
     <div id="p-tab-staff" class="p-sub-section active">
       <div class="card" style="border: 2px solid #2563eb;">
         <div class="card-header">
@@ -610,7 +619,7 @@
           <span class="badge badge-blue">Principal Control</span>
         </div>
         <p class="muted" style="margin-bottom:8px;">Select a teacher and assign them as Class Teacher for a specific class:</p>
-        
+
         <label class="muted">Select Teacher:</label>
         <select id="p-assign-teacher"></select>
 
@@ -681,7 +690,6 @@
       </div>
     </div>
 
-    <!-- SUB-TAB 2: PRINCIPAL TO TEACHER MESSAGE & RECORD SYSTEM -->
     <div id="p-tab-msg" class="p-sub-section">
       <div class="card" style="border: 2px solid #2563eb;">
         <div class="card-header">
@@ -724,7 +732,6 @@
       </div>
     </div>
 
-    <!-- SUB-TAB 3: SCHOOL-WIDE STUDENT ATTENDANCE REPORT (TODAY / 10 DAYS / 15 DAYS) -->
     <div id="p-tab-att" class="p-sub-section">
       <div class="card" style="border: 2px solid #16a34a;">
         <div class="card-header">
@@ -759,7 +766,6 @@
       </div>
     </div>
 
-    <!-- SUB-TAB 4: STUDENT BIRTHDAYS (1 DAY BEFORE + TODAY + PRINT/PDF LIST) -->
     <div id="p-tab-bday" class="p-sub-section">
       <div class="card" style="border: 2px solid #9333ea;">
         <div class="card-header">
@@ -784,11 +790,101 @@
         <div id="principal-all-birthdays-list" class="scroll-list" style="margin-top:6px;"></div>
       </div>
     </div>
-
   </div>
 
-  <!-- ================= 4. ADMIN / MD VIEW ================= -->
+  <!-- ================= 4. ACCOUNTS PORTAL (2–5 ACCOUNTS) ================= -->
+  <div class="content" id="accounts-view" style="display:none;">
+    <div class="card" style="border: 2px solid #16a34a;">
+      <div class="card-header">
+        <h2 style="margin:0;">💰 Today's Fee Collection & Dues</h2>
+        <span class="badge badge-green" id="acc-today-date-badge">Today</span>
+      </div>
+      <div class="summary-grid">
+        <div class="summary-box" style="background:#f0fdf4; border-color:#bbf7d0;">
+          <div class="muted">Today Total Collected</div>
+          <div class="summary-val" style="color:var(--success);" id="acc-sum-today-total">₹0</div>
+        </div>
+        <div class="summary-box" style="background:#fef2f2; border-color:#fecaca;">
+          <div class="muted">Total Pending Dues</div>
+          <div class="summary-val" style="color:var(--danger);" id="acc-sum-total-dues">₹0</div>
+        </div>
+        <div class="summary-box">
+          <div class="muted">Offline (Cash / Counter)</div>
+          <div class="summary-val" style="color:var(--primary);" id="acc-sum-offline-total">₹0</div>
+        </div>
+        <div class="summary-box">
+          <div class="muted">Online (UPI / Bank)</div>
+          <div class="summary-val" style="color:#0284c7;" id="acc-sum-online-total">₹0</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="border: 1.5px solid #2563eb;">
+      <h2>🧾 Clerk Fee Entry (Offline / Online)</h2>
+      <div style="display:flex; gap:6px; margin-bottom:6px;">
+        <input type="text" id="acc-clerk-adm-search" placeholder="Search Adm. No. (e.g. 101)" style="margin:0;" />
+        <button class="btn btn-outline btn-sm" style="margin:0; white-space:nowrap;" onclick="selectStudentFromAccSearch()">Find</button>
+      </div>
+      <label class="muted">Student:</label>
+      <select id="acc-clerk-student-select" onchange="syncAccStudentPreview()"></select>
+      <p class="muted" id="acc-clerk-student-due-info" style="margin:-4px 0 8px 0;">Current Pending Due: ₹0</p>
+
+      <div style="display:flex; gap:8px;">
+        <div style="flex:1;">
+          <label class="muted">Amount Received (₹):</label>
+          <input type="number" id="acc-clerk-fee-amount" placeholder="e.g. 2000" />
+        </div>
+        <div style="flex:1;">
+          <label class="muted">Payment Mode:</label>
+          <select id="acc-clerk-fee-mode">
+            <option value="Offline Cash">Offline Cash</option>
+            <option value="Offline Cheque">Offline Cheque</option>
+            <option value="Online UPI">Online UPI</option>
+            <option value="Online Bank/Card">Online Bank/Card</option>
+          </select>
+        </div>
+      </div>
+      <input type="text" id="acc-clerk-fee-note" placeholder="Remark / Receipt Note (optional)" />
+      <button class="btn btn-success" onclick="recordAccFeeCollection()">Record Fee Collection & Update Dues</button>
+    </div>
+
+    <div class="card" style="border: 2px solid #dc2626; background: #fffafa;">
+      <div class="card-header">
+        <h2 style="margin:0; color:#991b1b;">🔔 Send Fee Due Pop-up to Guardian</h2>
+        <span class="badge badge-red">Center Screen Pop-up</span>
+      </div>
+      <p class="muted" style="margin-bottom:6px;">Kis bache ya sabhi due bache ke guardian ke screen ke beech pop-up bhejna hai chunein:</p>
+      <label class="muted">Target Student / Group:</label>
+      <select id="acc-popup-target"></select>
+
+      <label class="muted">Pop-up Message:</label>
+      <textarea id="acc-popup-msg" rows="2" placeholder="e.g. Aapke bachche ki fee payment baaki hai. Kripya jald jama karein."></textarea>
+      <button class="btn btn-danger" onclick="sendFeeDuePopupFromAccounts()">Send Fee Due Pop-up</button>
+    </div>
+
+    <div class="card" style="border: 2px solid #2563eb;">
+      <h2>📂 Bulk Student Data Upload (Excel / CSV)</h2>
+      <p class="muted" style="margin-bottom:8px;">
+        <strong>12 Columns Order:</strong> Adm. No, Student Name, Class, Roll No, Guardian Name, Mobile, Bus Route, Pending Fee, Bus Number, Driver Name, Driver Mobile, DOB (YYYY-MM-DD)
+      </p>
+      <input type="file" id="acc-csv-file-input" accept=".xlsx,.xls,.csv,.txt" style="padding:6px;" />
+      <button class="btn btn-primary" onclick="uploadExcelOrCSVFile('acc-csv-file-input', 'acc-bulk-upload-report')">Upload Excel (.xlsx) / CSV File</button>
+      <textarea id="acc-bulk-paste-box" rows="3" placeholder="Ya Excel/WhatsApp se rows paste karein..."></textarea>
+      <button class="btn btn-success" onclick="importPastedRows('acc-bulk-paste-box', 'acc-bulk-upload-report')">Import Pasted Data</button>
+      <p class="muted" id="acc-bulk-upload-report" style="margin-top:8px;"></p>
+    </div>
+  </div>
+
+  <!-- ================= 5. ADMIN / MD VIEW ================= -->
   <div class="content" id="admin-view" style="display:none;">
+    <div class="card" style="border: 2px solid #0f172a;">
+      <h2>🔐 Change My MD Login ID / Password</h2>
+      <p class="muted" style="margin-bottom:6px;">Jo field badalna ho wahi bharein (khali chhodne par purana wahi rahega):</p>
+      <input type="text" id="md-new-id" placeholder="New Login ID (e.g. MD_UPS)" />
+      <input type="text" id="md-new-mobile" placeholder="New Mobile No. (10 digits)" />
+      <input type="text" id="md-new-pass" placeholder="New Password" />
+      <button class="btn btn-primary" onclick="changeMyAdminCredentials()">Update MD ID & Password</button>
+    </div>
 
     <div class="card" style="border: 2px solid #16a34a;">
       <div class="card-header">
@@ -848,29 +944,32 @@
       <button class="btn btn-success" onclick="recordClerkFeeCollection()">Record Fee Collection & Update Dues</button>
 
       <div style="margin-top:12px; border-top:1px solid #e2e8f0; padding-top:10px;">
-        <strong style="font-size:0.84rem; color:var(--primary);">📋 Today's Collection Log (<span id="today-log-count">0</span>)</strong>
+        <div class="card-header" style="margin-bottom:6px;">
+          <strong style="font-size:0.84rem; color:var(--primary);">📋 Today's Collection Log (<span id="today-log-count">0</span>)</strong>
+          <button class="btn btn-danger btn-sm" style="margin:0;" onclick="clearAllTodayCollections()">Clear Log</button>
+        </div>
         <div id="today-collection-log" style="margin-top:6px;">
           <p class="muted">No fee collected today yet.</p>
         </div>
       </div>
     </div>
 
-    <!-- STAFF & LOGIN MANAGEMENT (WITH SELECT & DELETE OPTION) -->
     <div class="card" style="border: 2px solid #7c3aed;">
-      <h2>🔑 Manage Teachers & Principal Logins</h2>
-      <p class="muted" style="margin-bottom:6px;">Add or update login ID, Mobile, Role, and Password for Teachers or Principal:</p>
+      <h2>🔑 Manage Teachers, Accounts & Principal Logins</h2>
+      <p class="muted" style="margin-bottom:6px;">Add or update login ID, Mobile, Role, and Password (Accounts role supports up to 5 logins):</p>
 
       <div style="display:flex; gap:6px;">
         <div style="flex:1;">
           <label class="muted">Staff Role:</label>
           <select id="staff-role-select">
             <option value="teacher">Teacher</option>
+            <option value="accounts">Accounts</option>
             <option value="principal">Principal</option>
           </select>
         </div>
         <div style="flex:1;">
-          <label class="muted">Login ID (e.g. T104 or P102):</label>
-          <input type="text" id="staff-login-id" placeholder="e.g. T104 or P102" />
+          <label class="muted">Login ID (e.g. T104 or ACC104):</label>
+          <input type="text" id="staff-login-id" placeholder="e.g. T104 or ACC104" />
         </div>
       </div>
 
@@ -879,14 +978,13 @@
         <input type="text" id="staff-mobile-input" placeholder="Mobile No. (10 digits)" />
         <input type="text" id="staff-pass-input" placeholder="Set Password (e.g. pass123)" />
       </div>
-      <input type="text" id="staff-class-input" placeholder="Assigned Class / Subject (e.g., Class 6-A)" />
+      <input type="text" id="staff-class-input" placeholder="Assigned Class / Dept (e.g., Class 6-A or Accounts)" />
 
       <button class="btn btn-primary" onclick="addOrUpdateStaffAccount()">Save Staff Login Account</button>
 
-      <!-- DIRECT SELECT & DELETE STAFF ENTRY BOX -->
-      <div style="margin-top:12px; border-top:1px dashed #cbd5e1; padding-top:10px; background:#fef2f2; padding:10px; border-radius:10px;">
+      <div style="margin-top:12px; border-top:1px dashed #cbd5e1; padding:10px; background:#fef2f2; border-radius:10px;">
         <strong style="font-size:0.82rem; color:var(--danger);">🗑️ Select & Delete Duplicate / Wrong Staff Entry:</strong>
-        <label class="muted" style="margin-top:4px;">Select Principal or Teacher to Remove:</label>
+        <label class="muted" style="margin-top:4px;">Select Staff to Remove:</label>
         <select id="delete-staff-select" style="margin-bottom:6px;"></select>
         <button class="btn btn-danger btn-sm" style="width:100%;" onclick="deleteSelectedStaffFromDropdown()">Delete Selected Staff Account</button>
       </div>
@@ -896,28 +994,30 @@
         <div id="admin-staff-accounts-list" style="margin-top:4px;"></div>
       </div>
     </div>
-    
-    <!-- SAFE BULK UPLOAD FOR 1500-2000+ STUDENTS -->
+
     <div class="card" style="border: 2px solid #2563eb;">
       <h2>📂 Bulk Student + Bus + DOB Upload (1,500–2,000+ Safe)</h2>
       <p class="muted" style="margin-bottom:8px;">
         <strong>12 Columns Order:</strong> Adm. No, Student Name, Class, Roll No, Guardian Name, Mobile, Bus Route, Pending Fee, Bus Number, Driver Name, Driver Mobile, DOB (YYYY-MM-DD)
       </p>
-      
+
       <input type="file" id="csv-file-input" accept=".xlsx,.xls,.csv,.txt" style="padding:6px;" />
-      <button class="btn btn-primary" onclick="uploadExcelOrCSVFile()">Upload Excel (.xlsx) / CSV File</button>
+      <button class="btn btn-primary" onclick="uploadExcelOrCSVFile('csv-file-input', 'bulk-upload-report')">Upload Excel (.xlsx) / CSV File</button>
 
       <div style="margin-top:12px; border-top:1px solid #e2e8f0; padding-top:10px;">
         <p class="muted" style="margin-bottom:4px;"><strong>Or Paste Rows Directly from Excel / WhatsApp:</strong></p>
         <textarea id="bulk-paste-box" rows="4" placeholder="Example:
 104, Rahul Kumar, Class 6-A, 01, Suresh Prasad, 9835011111, Route #02, 6000, BR-52-P-1102, Mukesh Singh, 9835077777, 2015-12-07"></textarea>
-        <button class="btn btn-success" onclick="importPastedRows()">Import Pasted Excel Data</button>
+        <button class="btn btn-success" onclick="importPastedRows('bulk-paste-box', 'bulk-upload-report')">Import Pasted Excel Data</button>
       </div>
       <p class="muted" id="bulk-upload-report" style="margin-top:8px;"></p>
     </div>
 
     <div class="card">
-      <h2>📋 Uploaded Students, Fee, DOB & Bus Info (<span id="admin-total-students">3</span>)</h2>
+      <div class="card-header">
+        <h2 style="margin:0;">📋 Uploaded Students (<span id="admin-total-students">3</span>)</h2>
+        <button class="btn btn-danger btn-sm" style="margin:0;" onclick="clearAllStudentsData()">Clear All Students</button>
+      </div>
       <input type="text" id="admin-student-filter" placeholder="Search by Adm. No., Name, or Class..." oninput="renderAll()" style="margin-bottom:8px;" />
       <div id="admin-students-list" class="scroll-list"></div>
     </div>
@@ -942,19 +1042,20 @@
     </div>
 
     <div class="card">
-      <h2>📤 Send School-Wide Notice / Notification</h2>
+      <h2>📤 Send & Manage School Notices</h2>
       <input type="text" id="notice-title" placeholder="Title (e.g., Holiday Notice / PTM)" />
       <textarea id="notice-body" rows="2" placeholder="Write message for all guardians..."></textarea>
       <button class="btn btn-primary" onclick="postNotice('notice-title', 'notice-body')">Send Push Notification</button>
+      <div id="admin-notices-list" style="margin-top:10px;"></div>
     </div>
 
     <div class="card">
-      <h2>📅 Add Holiday / Event to Calendar</h2>
+      <h2>📅 Manage Holidays / School Calendar</h2>
       <input type="text" id="cal-date" placeholder="Date (e.g., 25 Dec 2026)" />
       <input type="text" id="cal-event" placeholder="Event / Holiday Name (e.g., Christmas Holiday)" />
       <button class="btn btn-primary" onclick="addCalendarEvent('cal-date', 'cal-event')">Publish to School Calendar</button>
+      <div id="admin-calendar-list" style="margin-top:10px;"></div>
     </div>
-
   </div>
 
   <!-- Bottom Navigation (Guardian - 5 Tabs) -->
@@ -983,6 +1084,10 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
 <script>
+  // असली पेमेंट गेटवे जुड़ने पर ही इसे true करें
+  const PAYMENT_GATEWAY_ENABLED = false;
+  const MAX_ACCOUNTS_PORTAL_USERS = 5;
+
   const upsFirebaseConfig = {
     apiKey: "AIzaSyAcqSy3tUQR8Ga53EVJZySN96b3i-pAmhk",
     authDomain: "usha-public-school.firebaseapp.com",
@@ -1012,6 +1117,48 @@
     } catch (e) {}
     return true;
   };
+
+  // ================= ANTI-ABUSE & HARDENING GUARDS =================
+  const _loginAttempts = { count: 0, lockedUntil: 0 };
+  const _actionTimestamps = {};
+
+  function checkRateLimit(actionKey, minGapMs = 900) {
+    const now = Date.now();
+    const last = _actionTimestamps[actionKey] || 0;
+    if (now - last < minGapMs) {
+      showToast("Kripya thoda rukkar dobara koshish karein.");
+      return false;
+    }
+    _actionTimestamps[actionKey] = now;
+    return true;
+  }
+
+  function isLoginLocked() {
+    const now = Date.now();
+    if (_loginAttempts.lockedUntil > now) {
+      const secLeft = Math.ceil((_loginAttempts.lockedUntil - now) / 1000);
+      const errEl = document.getElementById('login-error-msg');
+      if (errEl) {
+        errEl.innerText = `Bahut zyada galat koshishein. ${secLeft} second baad dobara try karein.`;
+        errEl.style.display = 'block';
+      }
+      return true;
+    }
+    return false;
+  }
+
+  function recordFailedLogin() {
+    _loginAttempts.count += 1;
+    if (_loginAttempts.count >= 5) {
+      _loginAttempts.lockedUntil = Date.now() + 60 * 1000;
+      _loginAttempts.count = 0;
+    }
+  }
+
+  function resetLoginAttempts() {
+    _loginAttempts.count = 0;
+    _loginAttempts.lockedUntil = 0;
+  }
 
   function getTodayISO() {
     const d = new Date();
@@ -1063,6 +1210,9 @@
   let staffAccounts = [
     { id: "MD101", mobile: "9000000001", name: "Aryan Bhushan (MD)", role: "admin", assignedClass: "All School", password: "admin123" },
     { id: "P101", mobile: "9000000002", name: "School Principal", role: "principal", assignedClass: "All School", password: "prin123" },
+    { id: "ACC101", mobile: "9000000011", name: "Accounts Desk 1", role: "accounts", assignedClass: "Accounts Dept", password: "acc123" },
+    { id: "ACC102", mobile: "9000000012", name: "Accounts Desk 2", role: "accounts", assignedClass: "Accounts Dept", password: "acc123" },
+    { id: "ACC103", mobile: "9000000013", name: "Accounts Desk 3", role: "accounts", assignedClass: "Accounts Dept", password: "acc123" },
     { id: "T101", mobile: "9000000003", name: "Shalini Singh", role: "teacher", assignedClass: "Class 5-A", password: "teach123" },
     { id: "T102", mobile: "9000000004", name: "Rakesh Verma", role: "teacher", assignedClass: "Class 6-A", password: "teach123" },
     { id: "T103", mobile: "9000000005", name: "Pooja Kumari", role: "teacher", assignedClass: "Class 8-A", password: "teach123" }
@@ -1077,6 +1227,7 @@
   let principalTeacherMessages = [];
   let studentAttendanceLogs = {};
   let principalAttFilterDays = 1;
+  let feeDuePopups = {};
 
   let currentSession = null;
   let leaveRequests = [];
@@ -1134,6 +1285,7 @@
       teachersDB: JSON.stringify(teachersDB),
       principalTeacherMessages: JSON.stringify(principalTeacherMessages),
       studentAttendanceLogs: JSON.stringify(studentAttendanceLogs),
+      feeDuePopups: JSON.stringify(feeDuePopups),
       leaveRequests: JSON.stringify(leaveRequests),
       todayCollections: JSON.stringify(todayCollections),
       schoolClasses: JSON.stringify(schoolClasses),
@@ -1168,6 +1320,7 @@
         if (d.teachersDB) teachersDB = JSON.parse(d.teachersDB);
         if (d.principalTeacherMessages) principalTeacherMessages = JSON.parse(d.principalTeacherMessages);
         if (d.studentAttendanceLogs) studentAttendanceLogs = JSON.parse(d.studentAttendanceLogs);
+        if (d.feeDuePopups) feeDuePopups = JSON.parse(d.feeDuePopups);
         if (d.leaveRequests) leaveRequests = JSON.parse(d.leaveRequests);
         if (d.todayCollections) todayCollections = JSON.parse(d.todayCollections);
         if (d.schoolClasses) schoolClasses = JSON.parse(d.schoolClasses);
@@ -1220,6 +1373,7 @@
   }
 
   function handleLogin() {
+    if (isLoginLocked()) return;
     const rawId = safeText(document.getElementById('login-id-input').value);
     const pass = document.getElementById('login-pass-input').value.trim();
     const errEl = document.getElementById('login-error-msg');
@@ -1240,6 +1394,7 @@
     );
 
     if (staff) {
+      resetLoginAttempts();
       currentSession = {
         role: staff.role,
         name: staff.name,
@@ -1256,6 +1411,7 @@
     );
 
     if (sIdx !== -1) {
+      resetLoginAttempts();
       activeStudentIdx = sIdx;
       currentSession = {
         role: "guardian",
@@ -1267,8 +1423,11 @@
       return;
     }
 
-    errEl.innerText = "Invalid ID/Mobile or Password. Please contact school admin.";
-    errEl.style.display = 'block';
+    recordFailedLogin();
+    if (!isLoginLocked()) {
+      errEl.innerText = "Invalid ID/Mobile or Password. Please contact school admin.";
+      errEl.style.display = 'block';
+    }
   }
 
   function openPortalForSession() {
@@ -1281,9 +1440,10 @@
     document.getElementById('guardian-nav').style.display = role === 'guardian' ? 'flex' : 'none';
     document.getElementById('teacher-view').style.display = role === 'teacher' ? 'block' : 'none';
     document.getElementById('principal-view').style.display = role === 'principal' ? 'block' : 'none';
+    document.getElementById('accounts-view').style.display = role === 'accounts' ? 'block' : 'none';
     document.getElementById('admin-view').style.display = role === 'admin' ? 'block' : 'none';
 
-    document.getElementById('logged-in-user-label').innerText = `Logged in: ${currentSession.name}`;
+    document.getElementById('logged-in-user-label').innerText = `Logged in: ${currentSession.name} (${currentSession.userId})`;
     if (role === 'guardian') document.getElementById('student-tag').innerText = 'Guardian App';
     if (role === 'teacher') {
       document.getElementById('student-tag').innerText = 'Teacher Portal';
@@ -1292,12 +1452,15 @@
         document.getElementById('t-hw-class').value = currentSession.assignedClass;
       }
     }
-    if (role === 'principal') {
-      document.getElementById('student-tag').innerText = 'Principal Portal';
-    }
+    if (role === 'principal') document.getElementById('student-tag').innerText = 'Principal Portal';
+    if (role === 'accounts') document.getElementById('student-tag').innerText = 'Accounts Portal';
     if (role === 'admin') document.getElementById('student-tag').innerText = 'MD / Admin Panel';
 
     renderAll();
+
+    if (role === 'guardian' && studentsDB[activeStudentIdx]) {
+      checkAndShowGuardianFeePopup(studentsDB[activeStudentIdx]);
+    }
 
     if (role === 'principal') {
       const bdaySummary = getBirthdayMatches();
@@ -1311,10 +1474,222 @@
 
   function logoutUser() {
     currentSession = null;
+    const backdrop = document.getElementById('guardian-fee-popup-backdrop');
+    if (backdrop) backdrop.style.display = 'none';
     document.getElementById('main-app-shell').style.display = 'none';
     document.getElementById('guardian-nav').style.display = 'none';
     document.getElementById('login-screen').style.display = 'flex';
     document.getElementById('login-pass-input').value = '';
+  }
+
+  // ================= GUARDIAN CENTER POP-UP HANDLERS =================
+  function sendFeeDuePopupFromAccounts() {
+    if (!enforcePortalAccess(['accounts', 'admin'])) return;
+    if (!checkRateLimit("popup_send", 800)) return;
+    const targetVal = document.getElementById('acc-popup-target').value;
+    const customMsg = safeText(
+      document.getElementById('acc-popup-msg').value,
+      "Aapke bachche ki fee payment baaki hai. Kripya samay par jama karein."
+    );
+
+    let count = 0;
+    const nowStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+    studentsDB.forEach((st, idx) => {
+      const matches = (targetVal === "ALL_DUE" && safeInt(st.fee, 0) > 0) || (String(idx) === String(targetVal));
+      if (matches) {
+        feeDuePopups[st.admNo] = {
+          title: "Fee Due Notice",
+          message: customMsg,
+          dueAmount: safeInt(st.fee, 0),
+          sentAt: nowStr,
+          seen: false
+        };
+        count++;
+      }
+    });
+
+    if (count === 0) return alert("Koi matching student nahi mila (ya kisi ki due fee baaki nahi hai).");
+    document.getElementById('acc-popup-msg').value = '';
+    upsSyncSave("send_fee_due_popup");
+    renderAll();
+    showToast(`${count} guardian(s) ko Fee Due Pop-up bhej diya gaya.`);
+  }
+
+  function checkAndShowGuardianFeePopup(st) {
+    const backdrop = document.getElementById('guardian-fee-popup-backdrop');
+    if (!currentSession || currentSession.role !== 'guardian' || !st) {
+      if (backdrop) backdrop.style.display = 'none';
+      return;
+    }
+    const p = feeDuePopups[st.admNo];
+    if (p && !p.seen && safeInt(st.fee, 0) > 0) {
+      document.getElementById('g-popup-title').innerText = p.title || "Fee Due Notice";
+      document.getElementById('g-popup-student').innerText = `${st.name} (Adm: ${st.admNo} • ${st.cls})`;
+      document.getElementById('g-popup-due').innerText = formatINR(st.fee);
+      document.getElementById('g-popup-msg').innerText = p.message;
+      backdrop.style.display = 'flex';
+    } else if (backdrop) {
+      backdrop.style.display = 'none';
+    }
+  }
+
+  function closeGuardianFeePopup() {
+    const backdrop = document.getElementById('guardian-fee-popup-backdrop');
+    if (backdrop) backdrop.style.display = 'none';
+    if (currentSession && currentSession.role === 'guardian' && studentsDB[activeStudentIdx]) {
+      const adm = studentsDB[activeStudentIdx].admNo;
+      if (feeDuePopups[adm]) {
+        feeDuePopups[adm].seen = true;
+        upsSyncSave("seen_fee_due_popup");
+      }
+    }
+  }
+
+  // ================= MD CREDENTIALS UPDATE =================
+  function changeMyAdminCredentials() {
+    if (!enforcePortalAccess('admin')) return;
+    if (!currentSession || !currentSession.userId) return;
+
+    const myAcc = staffAccounts.find(a => a.id === currentSession.userId && a.role === 'admin');
+    if (!myAcc) return alert("Admin account not found.");
+
+    const newId = safeText(document.getElementById('md-new-id').value) || myAcc.id;
+    const newPass = document.getElementById('md-new-pass').value.trim() || myAcc.password;
+    const newMobRaw = document.getElementById('md-new-mobile').value.trim();
+    const newMob = newMobRaw ? safePhone(newMobRaw, myAcc.mobile) : myAcc.mobile;
+
+    if (newPass.length < 4) {
+      return alert("Password kam se kam 4 characters ka rakhein.");
+    }
+
+    const duplicateId = staffAccounts.some(a => a !== myAcc && a.id.toLowerCase() === newId.toLowerCase());
+    if (duplicateId) {
+      return alert(`Login ID "${newId}" pehle se kisi aur account mein istemal ho rahi hai.`);
+    }
+
+    myAcc.id = newId;
+    myAcc.password = newPass;
+    myAcc.mobile = newMob;
+
+    currentSession.userId = newId;
+    document.getElementById('logged-in-user-label').innerText = `Logged in: ${currentSession.name} (${newId})`;
+
+    document.getElementById('md-new-id').value = '';
+    document.getElementById('md-new-pass').value = '';
+    document.getElementById('md-new-mobile').value = '';
+
+    upsSyncSave("update_md_credentials");
+    renderAll();
+    showToast(`MD login updated! New ID: ${newId}`);
+  }
+
+  // ================= ADMIN EDIT / DELETE / CLEAR CONTROLS =================
+  function editStudentFee(index) {
+    if (!enforcePortalAccess('admin')) return;
+    const st = studentsDB[index];
+    if (!st) return;
+
+    const input = prompt(`Enter correct Pending Fee (₹) for ${st.name} (Adm: ${st.admNo}):`, st.fee);
+    if (input === null) return;
+
+    st.fee = safeInt(input, st.fee);
+    if (st.fee === 0) {
+      st.instReq = false;
+      st.instApp = false;
+    }
+
+    upsSyncSave("edit_student_fee");
+    renderAll();
+    showToast(`Updated ${st.name}'s pending fee to ${formatINR(st.fee)}.`);
+  }
+
+  function deleteStudentRecord(index) {
+    if (!enforcePortalAccess('admin')) return;
+    const st = studentsDB[index];
+    if (!st) return;
+
+    const ok = confirm(`Delete student "${st.name}" (Adm: ${st.admNo}, Class: ${st.cls})?`);
+    if (!ok) return;
+
+    studentsDB.splice(index, 1);
+    if (activeStudentIdx >= studentsDB.length) activeStudentIdx = 0;
+
+    upsSyncSave("delete_student_record");
+    populateDropdowns();
+    renderAll();
+    showToast(`Deleted ${st.name} (Adm: ${st.admNo}).`);
+  }
+
+  function clearAllStudentsData() {
+    if (!enforcePortalAccess('admin')) return;
+    if (studentsDB.length === 0) return alert("No student records to clear.");
+
+    const step1 = confirm(`Delete ALL ${studentsDB.length} student records?`);
+    if (!step1) return;
+    const step2 = confirm("Final Confirmation: All student records will be removed. Continue?");
+    if (!step2) return;
+
+    studentsDB = [];
+    activeStudentIdx = 0;
+    upsSyncSave("clear_all_students");
+    populateDropdowns();
+    renderAll();
+    showToast("All student records cleared.");
+  }
+
+  function deleteCollectionEntry(logIndex, restoreDue = true) {
+    if (!enforcePortalAccess('admin')) return;
+    const entry = todayCollections[logIndex];
+    if (!entry) return;
+
+    const ok = confirm(`Delete receipt #${entry.receiptNo} (${entry.name} • ${formatINR(entry.amount)})?`);
+    if (!ok) return;
+
+    if (restoreDue) {
+      const st = studentsDB.find(s => s.admNo === entry.admNo);
+      if (st) {
+        st.fee = safeInt(st.fee, 0) + safeInt(entry.amount, 0);
+      }
+    }
+
+    todayCollections.splice(logIndex, 1);
+    upsSyncSave("delete_collection_entry");
+    renderAll();
+    showToast(`Deleted receipt #${entry.receiptNo}${restoreDue ? ' & restored fee due' : ''}.`);
+  }
+
+  function clearAllTodayCollections() {
+    if (!enforcePortalAccess('admin')) return;
+    if (todayCollections.length === 0) return alert("Today's collection log is already empty.");
+
+    const ok = confirm("Delete ALL entries from Today's Collection Log?");
+    if (!ok) return;
+
+    todayCollections = [];
+    upsSyncSave("clear_all_collections");
+    renderAll();
+    showToast("Cleared Today's Collection Log.");
+  }
+
+  function deleteNoticeItem(idx) {
+    if (!enforcePortalAccess(['principal', 'admin'])) return;
+    if (!notices[idx]) return;
+    if (!confirm(`Delete notice "${notices[idx].title}"?`)) return;
+    notices.splice(idx, 1);
+    upsSyncSave("delete_notice");
+    renderAll();
+    showToast("Notice deleted.");
+  }
+
+  function deleteCalendarItem(idx) {
+    if (!enforcePortalAccess(['principal', 'admin'])) return;
+    if (!calendarEvents[idx]) return;
+    if (!confirm(`Delete calendar event "${calendarEvents[idx].title}"?`)) return;
+    calendarEvents.splice(idx, 1);
+    upsSyncSave("delete_calendar");
+    renderAll();
+    showToast("Calendar event deleted.");
   }
 
   // ================= PRINCIPAL SUB-TAB & PRINT HANDLERS =================
@@ -1334,7 +1709,6 @@
     setTimeout(() => { document.title = prevTitle; }, 1000);
   }
 
-  // ================= PRINCIPAL TO TEACHER MESSAGING SYSTEM =================
   function sendPrincipalTeacherMessage() {
     if (!enforcePortalAccess(['principal', 'admin'])) return;
     const targetVal = document.getElementById('p-msg-target').value;
@@ -1389,7 +1763,6 @@
     }
   }
 
-  // ================= PRINCIPAL ATTENDANCE ANALYTICS (TODAY / 10 DAYS / 15 DAYS) =================
   function setPrincipalAttFilter(days) {
     if (!enforcePortalAccess(['principal', 'admin'])) return;
     principalAttFilterDays = days;
@@ -1410,7 +1783,6 @@
     return dates;
   }
 
-  // ================= STUDENT BIRTHDAY ENGINE (1 DAY BEFORE + SAME DAY + LIST) =================
   function normalizeMonthDay(dobStr) {
     if (!dobStr) return null;
     const clean = String(dobStr).trim();
@@ -1465,7 +1837,6 @@
     showToast(`Assigned ${teacherName} as Class Teacher of ${assignedCls}!`);
   }
 
-  // ================= ADD, EDIT & DELETE STAFF ACCOUNTS (ADMIN) =================
   function addOrUpdateStaffAccount() {
     if (!enforcePortalAccess('admin')) return;
     const role = document.getElementById('staff-role-select').value;
@@ -1473,13 +1844,20 @@
     const name = safeText(document.getElementById('staff-name-input').value);
     const mobile = safePhone(document.getElementById('staff-mobile-input').value);
     const password = document.getElementById('staff-pass-input').value.trim();
-    const assignedClass = safeText(document.getElementById('staff-class-input').value, 'Class 5-A');
+    const assignedClass = safeText(document.getElementById('staff-class-input').value, role === 'accounts' ? 'Accounts Dept' : 'Class 5-A');
 
     if (!id || !name || !password) {
       return alert("Please enter Login ID, Full Name, and Password.");
     }
 
     const existingIdx = staffAccounts.findIndex(a => a.id.toLowerCase() === id.toLowerCase());
+    if (existingIdx === -1 && role === 'accounts') {
+      const currentAccCount = staffAccounts.filter(a => a.role === 'accounts').length;
+      if (currentAccCount >= MAX_ACCOUNTS_PORTAL_USERS) {
+        return alert(`Accounts portal mein maximum ${MAX_ACCOUNTS_PORTAL_USERS} accounts hi rakhe ja sakte hain.`);
+      }
+    }
+
     if (existingIdx !== -1) {
       staffAccounts[existingIdx] = { id, mobile, name, role, assignedClass, password };
     } else {
@@ -1730,6 +2108,7 @@
 
   function recordClerkFeeCollection() {
     if (!enforcePortalAccess('admin')) return;
+    if (!checkRateLimit("clerk_fee", 700)) return;
     const idx = parseInt(document.getElementById('clerk-student-select').value, 10);
     const amt = safeInt(document.getElementById('clerk-fee-amount').value, 0);
     const mode = document.getElementById('clerk-fee-mode').value;
@@ -1743,6 +2122,7 @@
     if (st.fee === 0) {
       st.instApp = false;
       st.instReq = false;
+      if (feeDuePopups[st.admNo]) feeDuePopups[st.admNo].seen = true;
     }
 
     addCollectionEntry(st, amt, mode, note);
@@ -1753,8 +2133,57 @@
     showToast(`${mode}: Recorded ${formatINR(amt)} from ${st.name} (Adm: ${st.admNo}). Remaining Due: ${formatINR(st.fee)}`);
   }
 
-  function parseAndLoadStudents(rawText) {
-    if (!enforcePortalAccess('admin')) return;
+  function selectStudentFromAccSearch() {
+    if (!enforcePortalAccess(['accounts', 'admin'])) return;
+    const query = safeText(document.getElementById('acc-clerk-adm-search').value).toLowerCase();
+    if (!query) return alert("Please enter an Admission No. or Student Name.");
+    const idx = studentsDB.findIndex(s =>
+      s.admNo.toLowerCase() === query || s.name.toLowerCase().includes(query)
+    );
+    if (idx === -1) return alert("Student not found for: " + query);
+    document.getElementById('acc-clerk-student-select').value = idx;
+    syncAccStudentPreview();
+  }
+
+  function syncAccStudentPreview() {
+    const sel = document.getElementById('acc-clerk-student-select');
+    const idx = parseInt(sel.value, 10);
+    if (isNaN(idx) || !studentsDB[idx]) return;
+    const st = studentsDB[idx];
+    document.getElementById('acc-clerk-student-due-info').innerText =
+      `[Adm: ${st.admNo}] ${st.name} (${st.cls}) • Current Pending Due: ${formatINR(st.fee)}`;
+  }
+
+  function recordAccFeeCollection() {
+    if (!enforcePortalAccess(['accounts', 'admin'])) return;
+    if (!checkRateLimit("acc_fee", 700)) return;
+    const idx = parseInt(document.getElementById('acc-clerk-student-select').value, 10);
+    const amt = safeInt(document.getElementById('acc-clerk-fee-amount').value, 0);
+    const mode = document.getElementById('acc-clerk-fee-mode').value;
+    const note = safeText(document.getElementById('acc-clerk-fee-note').value);
+
+    if (isNaN(idx) || !studentsDB[idx]) return alert("Please select a student.");
+    if (amt <= 0) return alert("Please enter a valid received fee amount.");
+
+    const st = studentsDB[idx];
+    st.fee = Math.max(0, safeInt(st.fee, 0) - amt);
+    if (st.fee === 0) {
+      st.instApp = false;
+      st.instReq = false;
+      if (feeDuePopups[st.admNo]) feeDuePopups[st.admNo].seen = true;
+    }
+
+    addCollectionEntry(st, amt, mode, note);
+    document.getElementById('acc-clerk-fee-amount').value = '';
+    document.getElementById('acc-clerk-fee-note').value = '';
+    upsSyncSave("acc_fee_collection");
+    renderAll();
+    showToast(`${mode}: Recorded ${formatINR(amt)} from ${st.name} (Adm: ${st.admNo}). Remaining Due: ${formatINR(st.fee)}`);
+  }
+
+  function parseAndLoadStudents(rawText, reportElementId = 'bulk-upload-report') {
+    if (!enforcePortalAccess(['admin', 'accounts'])) return;
+    if (!checkRateLimit("bulk_upload", 1200)) return;
     try {
       if (!rawText || typeof rawText !== 'string') {
         return alert("Invalid file/text data.");
@@ -1824,16 +2253,17 @@
       renderAll();
 
       const reportText = `Loaded ${studentsDB.length} valid records safely` + (skippedRows > 0 ? ` (${skippedRows} blank/invalid rows skipped).` : ".");
-      document.getElementById('bulk-upload-report').innerText = reportText;
+      const repEl = document.getElementById(reportElementId);
+      if (repEl) repEl.innerText = reportText;
       showToast(reportText);
     } catch (err) {
       alert("Upload protected: Some data format was unusual, existing records stayed safe.");
     }
   }
 
-  function uploadExcelOrCSVFile() {
-    if (!enforcePortalAccess('admin')) return;
-    const fileInput = document.getElementById('csv-file-input');
+  function uploadExcelOrCSVFile(fileInputId = 'csv-file-input', reportElementId = 'bulk-upload-report') {
+    if (!enforcePortalAccess(['admin', 'accounts'])) return;
+    const fileInput = document.getElementById(fileInputId);
     const file = fileInput && fileInput.files ? fileInput.files[0] : null;
     if (!file) return alert("Please select an Excel (.xlsx) or CSV (.csv) file first.");
 
@@ -1849,7 +2279,7 @@
           const workbook = XLSX.read(data, { type: 'array' });
           const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
           const csvText = XLSX.utils.sheet_to_csv(firstSheet);
-          parseAndLoadStudents(csvText);
+          parseAndLoadStudents(csvText, reportElementId);
         } catch (err) {
           alert("Could not parse Excel sheet cleanly. Existing data was not changed.");
         }
@@ -1858,18 +2288,19 @@
     } else {
       const reader = new FileReader();
       reader.onload = function(e) {
-        parseAndLoadStudents(e.target.result);
+        parseAndLoadStudents(e.target.result, reportElementId);
       };
       reader.readAsText(file);
     }
   }
 
-  function importPastedRows() {
-    if (!enforcePortalAccess('admin')) return;
-    const text = document.getElementById('bulk-paste-box').value;
+  function importPastedRows(pasteBoxId = 'bulk-paste-box', reportElementId = 'bulk-upload-report') {
+    if (!enforcePortalAccess(['admin', 'accounts'])) return;
+    const boxEl = document.getElementById(pasteBoxId);
+    const text = boxEl ? boxEl.value : '';
     if (!text.trim()) return alert("Please paste student rows first.");
-    parseAndLoadStudents(text);
-    document.getElementById('bulk-paste-box').value = '';
+    parseAndLoadStudents(text, reportElementId);
+    if (boxEl) boxEl.value = '';
   }
 
   function publishStudentResult() {
@@ -2007,20 +2438,194 @@
   }
 
   function renderAll() {
-    if (!studentsDB || studentsDB.length === 0) return;
-    if (activeStudentIdx >= studentsDB.length) activeStudentIdx = 0;
-    const st = studentsDB[activeStudentIdx];
+    if (!studentsDB || studentsDB.length === 0) {
+      const emptyOpt = `<option value="">No students uploaded</option>`;
+      document.getElementById('t-res-student').innerHTML = emptyOpt;
+      document.getElementById('p-dob-student-select').innerHTML = emptyOpt;
+      document.getElementById('clerk-student-select').innerHTML = emptyOpt;
+      document.getElementById('acc-clerk-student-select').innerHTML = emptyOpt;
+      document.getElementById('acc-popup-target').innerHTML = `<option value="ALL_DUE">All Due Students</option>`;
+      document.getElementById('clerk-student-due-info').innerText = "No student records available.";
+      document.getElementById('acc-clerk-student-due-info').innerText = "No student records available.";
+      document.getElementById('admin-total-students').innerText = "0";
+      document.getElementById('admin-students-list').innerHTML = `<p class="muted">No student records available. Upload Excel/CSV above.</p>`;
+      document.getElementById('sum-total-dues').innerText = "₹0";
+      document.getElementById('acc-sum-total-dues').innerText = "₹0";
+    } else {
+      if (activeStudentIdx >= studentsDB.length) activeStudentIdx = 0;
+      const st = studentsDB[activeStudentIdx];
 
-    const maxDropdownItems = 400;
-    const resListSlice = studentsDB.slice(0, maxDropdownItems);
-    document.getElementById('t-res-student').innerHTML = resListSlice.map((s, i) =>
-      `<option value="${i}">[Adm: ${s.admNo}] ${s.name} (${s.cls})</option>`
-    ).join('');
+      const maxDropdownItems = 400;
+      const resListSlice = studentsDB.slice(0, maxDropdownItems);
+      document.getElementById('t-res-student').innerHTML = resListSlice.map((s, i) =>
+        `<option value="${i}">[Adm: ${s.admNo}] ${s.name} (${s.cls})</option>`
+      ).join('');
 
-    const prevDobIdx = parseInt(document.getElementById('p-dob-student-select').value, 10) || 0;
-    document.getElementById('p-dob-student-select').innerHTML = resListSlice.map((s, i) =>
-      `<option value="${i}" ${i === prevDobIdx ? 'selected' : ''}>[Adm: ${s.admNo}] ${s.name} (${s.cls}) ${s.dob ? '• DOB: ' + s.dob : ''}</option>`
-    ).join('');
+      const prevDobIdx = parseInt(document.getElementById('p-dob-student-select').value, 10) || 0;
+      document.getElementById('p-dob-student-select').innerHTML = resListSlice.map((s, i) =>
+        `<option value="${i}" ${i === prevDobIdx ? 'selected' : ''}>[Adm: ${s.admNo}] ${s.name} (${s.cls}) ${s.dob ? '• DOB: ' + s.dob : ''}</option>`
+      ).join('');
+
+      const prevClerkIdx = parseInt(document.getElementById('clerk-student-select').value, 10);
+      const clerkTargetIdx = (!isNaN(prevClerkIdx) && studentsDB[prevClerkIdx]) ? prevClerkIdx : activeStudentIdx;
+      document.getElementById('clerk-student-select').innerHTML = resListSlice.map((s, i) =>
+        `<option value="${i}" ${i === clerkTargetIdx ? 'selected' : ''}>[Adm: ${s.admNo}] ${s.name} (${s.cls}) • Due: ${formatINR(s.fee)}</option>`
+      ).join('');
+      syncClerkStudentPreview();
+
+      const prevAccClerkIdx = parseInt(document.getElementById('acc-clerk-student-select').value, 10);
+      const accClerkTargetIdx = (!isNaN(prevAccClerkIdx) && studentsDB[prevAccClerkIdx]) ? prevAccClerkIdx : activeStudentIdx;
+      document.getElementById('acc-clerk-student-select').innerHTML = resListSlice.map((s, i) =>
+        `<option value="${i}" ${i === accClerkTargetIdx ? 'selected' : ''}>[Adm: ${s.admNo}] ${s.name} (${s.cls}) • Due: ${formatINR(s.fee)}</option>`
+      ).join('');
+      syncAccStudentPreview();
+
+      const prevPopupTarget = document.getElementById('acc-popup-target').value || "ALL_DUE";
+      const dueCount = studentsDB.filter(s => safeInt(s.fee, 0) > 0).length;
+      document.getElementById('acc-popup-target').innerHTML =
+        `<option value="ALL_DUE" ${prevPopupTarget === 'ALL_DUE' ? 'selected' : ''}>📢 All Due Students (${dueCount} with pending fee)</option>` +
+        resListSlice.map((s, i) =>
+          `<option value="${i}" ${String(i) === prevPopupTarget ? 'selected' : ''}>[Adm: ${s.admNo}] ${s.name} (${s.cls}) • Due: ${formatINR(s.fee)}</option>`
+        ).join('');
+
+      document.getElementById('g-profile-header').innerText = `${st.name} (Adm: ${st.admNo} | Roll: ${st.roll})`;
+      document.getElementById('g-guardian-info').innerText = `Class: ${st.cls} • Guardian: ${st.guardian} (${st.mobile})`;
+      const attBadge = document.getElementById('today-att-badge');
+      attBadge.className = st.status.startsWith('Absent') ? 'badge badge-red' : 'badge badge-green';
+      attBadge.innerText = st.status;
+
+      document.getElementById('hw-class-label').innerText = st.cls;
+      const relevantHw = homeworks.filter(h => h.cls === st.cls || h.cls === 'All');
+      const displayHw = relevantHw.length > 0 ? relevantHw : homeworks;
+      document.getElementById('guardian-hw-list').innerHTML = displayHw.map(h => `
+        <div class="card">
+          <div class="card-header"><span class="badge badge-blue">${h.subject} (${h.cls})</span><span class="muted">${h.date}</span></div>
+          <p>${h.desc}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('bus-route-title').innerText = st.bus;
+      document.getElementById('bus-student-name').innerText = `${st.name} (Adm: ${st.admNo} • ${st.cls})`;
+      document.getElementById('bus-vehicle-no').innerText = st.busNo;
+      document.getElementById('bus-driver-name').innerText = st.driverName;
+      document.getElementById('bus-driver-mobile').innerText = st.driverMobile;
+      const callBtn = document.getElementById('call-driver-btn');
+      const cleanDriverPhone = st.driverMobile.replace(/\D/g, '');
+      if (cleanDriverPhone.length >= 6) {
+        callBtn.href = `tel:${cleanDriverPhone}`;
+        callBtn.style.display = 'inline-block';
+      } else {
+        callBtn.style.display = 'none';
+      }
+
+      const resContainer = document.getElementById('guardian-result-container');
+      if (!st.result) {
+        resContainer.innerHTML = `
+          <div class="card" style="text-align:center; padding:20px 14px;">
+            <span class="badge badge-amber" style="margin-bottom:8px; display:inline-block;">Result Not Published Yet</span>
+            <p style="font-weight:600; margin-bottom:4px;">${st.name} (Adm: ${st.admNo})</p>
+            <p class="muted">Exam marks have not been uploaded by the class teacher yet. Once published, the full marksheet will appear here.</p>
+          </div>
+        `;
+      } else {
+        const r = st.result;
+        resContainer.innerHTML = `
+          <div class="card">
+            <div class="card-header">
+              <strong>${r.examName} • ${st.name}</strong>
+              <span class="badge badge-blue">Grade: ${r.grade} (${r.pct}%)</span>
+            </div>
+            <table>
+              <tr><th>Subject</th><th>Max</th><th>Obtained</th></tr>
+              ${r.rows.map(row => `<tr><td>${row.subject}</td><td>${row.max}</td><td>${row.obtained}</td></tr>`).join('')}
+              <tr style="background:#f8fafc; font-weight:700;"><td>Total</td><td>${r.totalMax}</td><td>${r.totalObtained} (${r.pct}%)</td></tr>
+            </table>
+            <button class="btn btn-outline" style="margin-top:10px;" onclick="showToast('Report Card PDF downloaded for ${st.name}!')">Download Report Card (PDF)</button>
+          </div>
+        `;
+      }
+
+      document.getElementById('fee-student-title').innerText = `${st.name} (Adm: ${st.admNo})`;
+      const badge = document.getElementById('fee-status-badge');
+      const amtText = document.getElementById('payable-amount');
+      const modeText = document.getElementById('payment-mode-text');
+      const payBtn = document.getElementById('pay-now-btn');
+      const reqBox = document.getElementById('installment-request-box');
+
+      if (st.fee <= 0) {
+        badge.className = 'badge badge-green';
+        badge.innerText = 'All Dues Cleared';
+        amtText.innerText = '₹0';
+        modeText.innerText = 'No Dues Pending';
+        payBtn.style.display = 'none';
+        reqBox.style.display = 'none';
+      } else {
+        badge.className = 'badge badge-red';
+        badge.innerText = `Due: ${formatINR(st.fee)}`;
+        amtText.innerText = formatINR(st.fee);
+        payBtn.style.display = 'block';
+        if (!PAYMENT_GATEWAY_ENABLED) {
+          payBtn.disabled = true;
+          payBtn.style.opacity = '0.6';
+          payBtn.style.cursor = 'not-allowed';
+          payBtn.innerText = 'Online Payment (Gateway Soon)';
+          modeText.innerText = 'Pay at School Counter / Admin Entry';
+        } else {
+          payBtn.disabled = false;
+          payBtn.style.opacity = '1';
+          payBtn.style.cursor = 'pointer';
+          payBtn.innerText = `Pay ${formatINR(st.fee)} via UPI / Card`;
+          modeText.innerText = 'Online Gateway Active';
+        }
+        reqBox.style.display = 'block';
+        reqBox.innerHTML = st.instReq
+          ? `<p class="muted" style="text-align:center;">⏳ Installment request sent. Waiting for MD/Admin approval.</p>`
+          : `<button class="btn btn-outline" onclick="requestInstallment()">Request 2-Part Installment</button>`;
+      }
+
+      const searchFilter = safeText(document.getElementById('admin-student-filter').value).toLowerCase();
+      const filteredAdminStudents = searchFilter
+        ? studentsDB.map((s, idx) => ({ s, idx })).filter(item =>
+            item.s.admNo.toLowerCase().includes(searchFilter) ||
+            item.s.name.toLowerCase().includes(searchFilter) ||
+            item.s.cls.toLowerCase().includes(searchFilter)
+          )
+        : studentsDB.map((s, idx) => ({ s, idx }));
+
+      document.getElementById('admin-total-students').innerText = studentsDB.length;
+      const adminDisplaySlice = filteredAdminStudents.slice(0, 150);
+      document.getElementById('admin-students-list').innerHTML = adminDisplaySlice.map(({ s, idx }) => `
+        <div class="student-row">
+          <div>
+            <strong>[Adm: ${s.admNo}] ${s.name} (${s.cls})</strong>
+            <div class="muted">Mob: ${s.mobile} • Pass: ${s.password || 'ups123'} ${s.dob ? '• DOB: ' + s.dob : ''}</div>
+            <div class="muted">${s.bus} • Bus: ${s.busNo} • Driver: ${s.driverName}</div>
+          </div>
+          <div style="text-align:right;">
+            <span class="badge ${s.fee > 0 ? 'badge-red' : 'badge-green'}">${s.fee > 0 ? 'Due: ' + formatINR(s.fee) : 'Paid'}</span>
+            <div style="margin-top:4px; display:flex; gap:4px; justify-content:flex-end;">
+              <button class="btn btn-outline btn-sm" style="margin:0;" onclick="editStudentFee(${idx})">Edit Fee</button>
+              <button class="btn btn-danger btn-sm" style="margin:0;" onclick="deleteStudentRecord(${idx})">Delete</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      const pendingReqs = studentsDB.map((s, i) => ({ s, i })).filter(item => item.s.instReq && !item.s.instApp);
+      const adminPanel = document.getElementById('admin-installment-panel');
+      adminPanel.innerHTML = pendingReqs.length === 0
+        ? `<p class="muted">No pending guardian requests right now.</p>`
+        : pendingReqs.map(item => `
+            <div class="student-row">
+              <div><strong>[Adm: ${item.s.admNo}] ${item.s.name} (${item.s.cls})</strong><p class="muted">Requested installment for ${formatINR(item.s.fee)}</p></div>
+              <button class="btn btn-success btn-sm" onclick="approveInstallment(${item.i})">Approve</button>
+            </div>
+          `).join('');
+
+      if (currentSession && currentSession.role === 'guardian') {
+        checkAndShowGuardianFeePopup(st);
+      }
+    }
 
     const defaultTeacherName = (currentSession && currentSession.role === 'teacher')
       ? currentSession.name
@@ -2029,7 +2634,7 @@
     document.getElementById('t-leave-teacher').innerHTML = teachersDB.map(t =>
       `<option value="${t.name}" ${t.name === defaultTeacherName ? 'selected' : ''}>${t.name} (Current: ${t.role})</option>`
     ).join('');
-    
+
     const prevPAssignTeacher = document.getElementById('p-assign-teacher').value;
     document.getElementById('p-assign-teacher').innerHTML = teachersDB.map(t =>
       `<option value="${t.name}" ${t.name === prevPAssignTeacher ? 'selected' : ''}>${t.name} (Current: ${t.role})</option>`
@@ -2046,21 +2651,19 @@
 
     document.getElementById('p-sent-msg-count').innerText = principalTeacherMessages.length;
     const pSentEl = document.getElementById('principal-sent-messages-list');
-    if (principalTeacherMessages.length === 0) {
-      pSentEl.innerHTML = `<p class="muted">No messages sent to teachers yet.</p>`;
-    } else {
-      pSentEl.innerHTML = principalTeacherMessages.map(m => `
-        <div class="student-row" style="align-items:flex-start;">
-          <div style="flex:1;">
-            <strong>${m.title}</strong>
-            <span class="badge ${m.priority === 'Urgent' ? 'badge-red' : 'badge-blue'}">${m.priority}</span>
-            <span class="badge badge-purple">${m.targetLabel}</span>
-            <p style="margin-top:4px;">${m.body}</p>
-            <div class="muted" style="margin-top:3px;">Sent: ${m.sentAt} • Read by: <strong>${(m.readBy && m.readBy.length > 0) ? m.readBy.join(', ') : 'Not read yet'}</strong></div>
+    pSentEl.innerHTML = principalTeacherMessages.length === 0
+      ? `<p class="muted">No messages sent to teachers yet.</p>`
+      : principalTeacherMessages.map(m => `
+          <div class="student-row" style="align-items:flex-start;">
+            <div style="flex:1;">
+              <strong>${m.title}</strong>
+              <span class="badge ${m.priority === 'Urgent' ? 'badge-red' : 'badge-blue'}">${m.priority}</span>
+              <span class="badge badge-purple">${m.targetLabel}</span>
+              <p style="margin-top:4px;">${m.body}</p>
+              <div class="muted" style="margin-top:3px;">Sent: ${m.sentAt} • Read by: <strong>${(m.readBy && m.readBy.length > 0) ? m.readBy.join(', ') : 'Not read yet'}</strong></div>
+            </div>
           </div>
-        </div>
-      `).join('');
-    }
+        `).join('');
 
     const myStaffId = currentSession ? currentSession.userId : "";
     const myReaderTag = currentSession ? `${currentSession.name} (${currentSession.userId})` : "";
@@ -2071,30 +2674,28 @@
     document.getElementById('t-unread-msg-badge').innerText = `${unreadCount} Unread`;
 
     const tInboxEl = document.getElementById('teacher-principal-inbox');
-    if (relevantTeacherMsgs.length === 0) {
-      tInboxEl.innerHTML = `<p class="muted">No messages from Principal yet.</p>`;
-    } else {
-      tInboxEl.innerHTML = relevantTeacherMsgs.map(m => {
-        const isRead = (m.readBy || []).includes(myReaderTag);
-        return `
-          <div class="student-row" style="align-items:flex-start;">
-            <div style="flex:1;">
-              <strong>${m.title}</strong>
-              <span class="badge ${m.targetId === 'ALL' ? 'badge-blue' : 'badge-purple'}">${m.targetId === 'ALL' ? 'All Teachers' : 'Direct to You'}</span>
-              ${m.priority === 'Urgent' ? `<span class="badge badge-red">Urgent</span>` : ''}
-              <p style="margin-top:4px;">${m.body}</p>
-              <div class="muted" style="margin-top:3px;">From ${m.sentBy} • ${m.sentAt}</div>
+    tInboxEl.innerHTML = relevantTeacherMsgs.length === 0
+      ? `<p class="muted">No messages from Principal yet.</p>`
+      : relevantTeacherMsgs.map(m => {
+          const isRead = (m.readBy || []).includes(myReaderTag);
+          return `
+            <div class="student-row" style="align-items:flex-start;">
+              <div style="flex:1;">
+                <strong>${m.title}</strong>
+                <span class="badge ${m.targetId === 'ALL' ? 'badge-blue' : 'badge-purple'}">${m.targetId === 'ALL' ? 'All Teachers' : 'Direct to You'}</span>
+                ${m.priority === 'Urgent' ? `<span class="badge badge-red">Urgent</span>` : ''}
+                <p style="margin-top:4px;">${m.body}</p>
+                <div class="muted" style="margin-top:3px;">From ${m.sentBy} • ${m.sentAt}</div>
+              </div>
+              <div>
+                ${isRead
+                  ? `<span class="badge badge-green">✓ Read</span>`
+                  : `<button class="btn btn-primary btn-sm" style="margin:0;" onclick="markPrincipalMessageRead(${m.id})">Mark Read</button>`
+                }
+              </div>
             </div>
-            <div>
-              ${isRead
-                ? `<span class="badge badge-green">✓ Read</span>`
-                : `<button class="btn btn-primary btn-sm" style="margin:0;" onclick="markPrincipalMessageRead(${m.id})">Mark Read</button>`
-              }
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
+          `;
+        }).join('');
 
     const datesWindow = getDateListForLastNDays(principalAttFilterDays);
     const todayStr = getTodayISO();
@@ -2211,13 +2812,6 @@
       `;
     }
 
-    const prevClerkIdx = parseInt(document.getElementById('clerk-student-select').value, 10);
-    const clerkTargetIdx = (!isNaN(prevClerkIdx) && studentsDB[prevClerkIdx]) ? prevClerkIdx : activeStudentIdx;
-    document.getElementById('clerk-student-select').innerHTML = resListSlice.map((s, i) =>
-      `<option value="${i}" ${i === clerkTargetIdx ? 'selected' : ''}>[Adm: ${s.admNo}] ${s.name} (${s.cls}) • Due: ${formatINR(s.fee)}</option>`
-    ).join('');
-    syncClerkStudentPreview();
-
     const deletableStaff = staffAccounts.filter(acc => !(acc.role === 'admin' && acc.id === 'MD101'));
     const prevDelId = document.getElementById('delete-staff-select').value;
     document.getElementById('delete-staff-select').innerHTML = deletableStaff.length > 0
@@ -2229,11 +2823,18 @@
     document.getElementById('admin-staff-count').innerText = staffAccounts.length;
     document.getElementById('admin-staff-accounts-list').innerHTML = staffAccounts.map(acc => {
       const canDelete = !(acc.role === 'admin' && acc.id === 'MD101');
+      const roleBadge = acc.role === 'admin'
+        ? 'badge-red'
+        : acc.role === 'principal'
+        ? 'badge-amber'
+        : acc.role === 'accounts'
+        ? 'badge-green'
+        : 'badge-blue';
       return `
         <div class="student-row">
           <div>
-            <strong>${acc.name}</strong> <span class="badge ${acc.role === 'admin' ? 'badge-red' : acc.role === 'principal' ? 'badge-amber' : 'badge-blue'}">${acc.role.toUpperCase()}</span>
-            <div class="muted">ID: <strong>${acc.id}</strong> • Class: <strong>${acc.assignedClass}</strong> • Pass: <strong>${acc.password}</strong></div>
+            <strong>${acc.name}</strong> <span class="badge ${roleBadge}">${acc.role.toUpperCase()}</span>
+            <div class="muted">ID: <strong>${acc.id}</strong> • Class/Dept: <strong>${acc.assignedClass}</strong> • Pass: <strong>${acc.password}</strong></div>
           </div>
           ${canDelete
             ? `<button class="btn btn-danger btn-sm" style="margin:0;" onclick="removeStaffById('${acc.id}')">Delete</button>`
@@ -2244,51 +2845,47 @@
     }).join('');
 
     const tLeaveList = document.getElementById('teacher-leave-status-list');
-    if (leaveRequests.length === 0) {
-      tLeaveList.innerHTML = `<p class="muted">No leave applications submitted yet.</p>`;
-    } else {
-      tLeaveList.innerHTML = leaveRequests.map(r => {
-        const badgeClass = r.status === 'Approved' ? 'badge-green' : r.status === 'Rejected' ? 'badge-red' : 'badge-amber';
-        const periodStr = r.fromDate === r.toDate ? r.fromDate : `${r.fromDate} to ${r.toDate}`;
-        return `
-          <div class="student-row">
-            <div>
-              <strong>${r.teacherName}</strong> • <span class="badge ${badgeClass}">${r.status}</span>
-              <div class="muted">${periodStr} (<strong>${formatDayLabel(r.days)}</strong>) • ${r.type}</div>
-              <div class="muted">Remarks: "${r.remarks}"</div>
+    tLeaveList.innerHTML = leaveRequests.length === 0
+      ? `<p class="muted">No leave applications submitted yet.</p>`
+      : leaveRequests.map(r => {
+          const badgeClass = r.status === 'Approved' ? 'badge-green' : r.status === 'Rejected' ? 'badge-red' : 'badge-amber';
+          const periodStr = r.fromDate === r.toDate ? r.fromDate : `${r.fromDate} to ${r.toDate}`;
+          return `
+            <div class="student-row">
+              <div>
+                <strong>${r.teacherName}</strong> • <span class="badge ${badgeClass}">${r.status}</span>
+                <div class="muted">${periodStr} (<strong>${formatDayLabel(r.days)}</strong>) • ${r.type}</div>
+                <div class="muted">Remarks: "${r.remarks}"</div>
+              </div>
             </div>
-          </div>
-        `;
-      }).join('');
-    }
+          `;
+        }).join('');
 
     const pendingLeaves = leaveRequests.filter(r => r.status === 'Pending');
     document.getElementById('p-pending-leaves-badge').innerText = `${pendingLeaves.length} Pending`;
     const pLeaveList = document.getElementById('principal-leave-requests');
-    if (leaveRequests.length === 0) {
-      pLeaveList.innerHTML = `<p class="muted">No leave requests at the moment.</p>`;
-    } else {
-      pLeaveList.innerHTML = leaveRequests.map(r => {
-        const isPending = r.status === 'Pending';
-        const badgeClass = r.status === 'Approved' ? 'badge-green' : r.status === 'Rejected' ? 'badge-red' : 'badge-amber';
-        const periodStr = r.fromDate === r.toDate ? r.fromDate : `${r.fromDate} to ${r.toDate}`;
-        return `
-          <div class="student-row">
-            <div>
-              <strong>${r.teacherName}</strong> <span class="badge ${badgeClass}">${r.status}</span>
-              <div class="muted">Dates: <strong>${periodStr}</strong> • Duration: <strong>${formatDayLabel(r.days)}</strong> (${r.type})</div>
-              <div class="muted">Remarks: <strong>"${r.remarks}"</strong></div>
-            </div>
-            ${isPending ? `
-              <div style="display:flex; flex-direction:column; gap:4px;">
-                <button class="btn btn-success btn-sm" style="margin:0;" onclick="decideTeacherLeave(${r.id}, 'Approved')">Approve</button>
-                <button class="btn btn-danger btn-sm" style="margin:0;" onclick="decideTeacherLeave(${r.id}, 'Rejected')">Reject</button>
+    pLeaveList.innerHTML = leaveRequests.length === 0
+      ? `<p class="muted">No leave requests at the moment.</p>`
+      : leaveRequests.map(r => {
+          const isPending = r.status === 'Pending';
+          const badgeClass = r.status === 'Approved' ? 'badge-green' : r.status === 'Rejected' ? 'badge-red' : 'badge-amber';
+          const periodStr = r.fromDate === r.toDate ? r.fromDate : `${r.fromDate} to ${r.toDate}`;
+          return `
+            <div class="student-row">
+              <div>
+                <strong>${r.teacherName}</strong> <span class="badge ${badgeClass}">${r.status}</span>
+                <div class="muted">Dates: <strong>${periodStr}</strong> • Duration: <strong>${formatDayLabel(r.days)}</strong> (${r.type})</div>
+                <div class="muted">Remarks: <strong>"${r.remarks}"</strong></div>
               </div>
-            ` : ''}
-          </div>
-        `;
-      }).join('');
-    }
+              ${isPending ? `
+                <div style="display:flex; flex-direction:column; gap:4px;">
+                  <button class="btn btn-success btn-sm" style="margin:0;" onclick="decideTeacherLeave(${r.id}, 'Approved')">Approve</button>
+                  <button class="btn btn-danger btn-sm" style="margin:0;" onclick="decideTeacherLeave(${r.id}, 'Rejected')">Reject</button>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('');
 
     const monthLabel = new Date().toLocaleDateString('en-IN', { month: 'short', year: 'numeric' });
     document.getElementById('principal-month-badge').innerText = monthLabel;
@@ -2331,37 +2928,37 @@
     });
     const todayTotal = offlineSum + onlineSum;
     const totalDues = studentsDB.reduce((acc, s) => acc + safeInt(s.fee, 0), 0);
+    const dateShort = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short' });
 
     document.getElementById('sum-today-total').innerText = formatINR(todayTotal);
     document.getElementById('sum-offline-total').innerText = formatINR(offlineSum);
     document.getElementById('sum-online-total').innerText = formatINR(onlineSum);
     document.getElementById('sum-total-dues').innerText = formatINR(totalDues);
-    document.getElementById('today-date-badge').innerText = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short' });
+    document.getElementById('today-date-badge').innerText = dateShort;
+
+    document.getElementById('acc-sum-today-total').innerText = formatINR(todayTotal);
+    document.getElementById('acc-sum-offline-total').innerText = formatINR(offlineSum);
+    document.getElementById('acc-sum-online-total').innerText = formatINR(onlineSum);
+    document.getElementById('acc-sum-total-dues').innerText = formatINR(totalDues);
+    document.getElementById('acc-today-date-badge').innerText = dateShort;
 
     document.getElementById('today-log-count').innerText = todayCollections.length;
     const logEl = document.getElementById('today-collection-log');
-    if (todayCollections.length === 0) {
-      logEl.innerHTML = `<p class="muted">No fee collected today yet.</p>`;
-    } else {
-      logEl.innerHTML = todayCollections.slice(0, 100).map(c => `
-        <div class="student-row">
-          <div>
-            <strong>[Adm: ${c.admNo}] ${c.name}</strong> <span class="badge ${c.mode.toLowerCase().includes('offline') ? 'badge-amber' : 'badge-blue'}">${c.mode}</span>
-            <div class="muted">${c.cls} • ${c.time} • ${c.note}</div>
+    logEl.innerHTML = todayCollections.length === 0
+      ? `<p class="muted">No fee collected today yet.</p>`
+      : todayCollections.slice(0, 100).map((c, cIdx) => `
+          <div class="student-row">
+            <div>
+              <strong>[Adm: ${c.admNo}] ${c.name}</strong> <span class="badge ${c.mode.toLowerCase().includes('offline') ? 'badge-amber' : 'badge-blue'}">${c.mode}</span>
+              <div class="muted">${c.cls} • ${c.time} • ${c.note}</div>
+            </div>
+            <div style="text-align:right;">
+              <strong style="color:var(--success);">+${formatINR(c.amount)}</strong>
+              <div class="muted">#${c.receiptNo}</div>
+              <button class="btn btn-danger btn-sm" style="margin-top:4px;" onclick="deleteCollectionEntry(${cIdx}, true)">Delete</button>
+            </div>
           </div>
-          <div style="text-align:right;">
-            <strong style="color:var(--success);">+${formatINR(c.amount)}</strong>
-            <div class="muted">#${c.receiptNo}</div>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    document.getElementById('g-profile-header').innerText = `${st.name} (Adm: ${st.admNo} | Roll: ${st.roll})`;
-    document.getElementById('g-guardian-info').innerText = `Class: ${st.cls} • Guardian: ${st.guardian} (${st.mobile})`;
-    const attBadge = document.getElementById('today-att-badge');
-    attBadge.className = st.status.startsWith('Absent') ? 'badge badge-red' : 'badge badge-green';
-    attBadge.innerText = st.status;
+        `).join('');
 
     document.getElementById('guardian-notices-list').innerHTML = notices.map(n => `
       <div class="card">
@@ -2370,56 +2967,12 @@
       </div>
     `).join('');
 
-    document.getElementById('hw-class-label').innerText = st.cls;
-    const relevantHw = homeworks.filter(h => h.cls === st.cls || h.cls === 'All');
-    const displayHw = relevantHw.length > 0 ? relevantHw : homeworks;
-    document.getElementById('guardian-hw-list').innerHTML = displayHw.map(h => `
-      <div class="card">
-        <div class="card-header"><span class="badge badge-blue">${h.subject} (${h.cls})</span><span class="muted">${h.date}</span></div>
-        <p>${h.desc}</p>
+    document.getElementById('admin-notices-list').innerHTML = notices.map((n, nIdx) => `
+      <div class="student-row">
+        <div><strong>${n.title}</strong><div class="muted">${n.body}</div></div>
+        <button class="btn btn-danger btn-sm" style="margin:0;" onclick="deleteNoticeItem(${nIdx})">Delete</button>
       </div>
     `).join('');
-
-    document.getElementById('bus-route-title').innerText = st.bus;
-    document.getElementById('bus-student-name').innerText = `${st.name} (Adm: ${st.admNo} • ${st.cls})`;
-    document.getElementById('bus-vehicle-no').innerText = st.busNo;
-    document.getElementById('bus-driver-name').innerText = st.driverName;
-    document.getElementById('bus-driver-mobile').innerText = st.driverMobile;
-    const callBtn = document.getElementById('call-driver-btn');
-    const cleanDriverPhone = st.driverMobile.replace(/\D/g, '');
-    if (cleanDriverPhone.length >= 6) {
-      callBtn.href = `tel:${cleanDriverPhone}`;
-      callBtn.style.display = 'inline-block';
-    } else {
-      callBtn.style.display = 'none';
-    }
-
-    const resContainer = document.getElementById('guardian-result-container');
-    if (!st.result) {
-      resContainer.innerHTML = `
-        <div class="card" style="text-align:center; padding:20px 14px;">
-          <span class="badge badge-amber" style="margin-bottom:8px; display:inline-block;">Result Not Published Yet</span>
-          <p style="font-weight:600; margin-bottom:4px;">${st.name} (Adm: ${st.admNo})</p>
-          <p class="muted">Exam marks have not been uploaded by the class teacher yet. Once published, the full marksheet will appear here.</p>
-        </div>
-      `;
-    } else {
-      const r = st.result;
-      resContainer.innerHTML = `
-        <div class="card">
-          <div class="card-header">
-            <strong>${r.examName} • ${st.name}</strong>
-            <span class="badge badge-blue">Grade: ${r.grade} (${r.pct}%)</span>
-          </div>
-          <table>
-            <tr><th>Subject</th><th>Max</th><th>Obtained</th></tr>
-            ${r.rows.map(row => `<tr><td>${row.subject}</td><td>${row.max}</td><td>${row.obtained}</td></tr>`).join('')}
-            <tr style="background:#f8fafc; font-weight:700;"><td>Total</td><td>${r.totalMax}</td><td>${r.totalObtained} (${r.pct}%)</td></tr>
-          </table>
-          <button class="btn btn-outline" style="margin-top:10px;" onclick="showToast('Report Card PDF downloaded for ${st.name}!')">Download Report Card (PDF)</button>
-        </div>
-      `;
-    }
 
     document.getElementById('calendar-list').innerHTML = calendarEvents.map(c => `
       <div class="card">
@@ -2430,47 +2983,12 @@
       </div>
     `).join('');
 
-    document.getElementById('fee-student-title').innerText = `${st.name} (Adm: ${st.admNo})`;
-    const badge = document.getElementById('fee-status-badge');
-    const amtText = document.getElementById('payable-amount');
-    const modeText = document.getElementById('payment-mode-text');
-    const payBtn = document.getElementById('pay-now-btn');
-    const reqBox = document.getElementById('installment-request-box');
-
-    if (st.fee <= 0) {
-      badge.className = 'badge badge-green';
-      badge.innerText = 'All Dues Cleared';
-      amtText.innerText = '₹0';
-      modeText.innerText = 'No Dues Pending';
-      payBtn.style.display = 'none';
-      reqBox.style.display = 'none';
-    } else if (st.instApp) {
-      const half = Math.ceil(st.fee / 2);
-      badge.className = 'badge badge-amber';
-      badge.innerText = `Installment 1 Due: ${formatINR(half)}`;
-      amtText.innerText = `${formatINR(half)} (50% Approved)`;
-      modeText.innerText = 'Installment Enabled by MD/Admin';
-      payBtn.style.display = 'block';
-      payBtn.innerText = `Pay Installment 1 (${formatINR(half)}) via UPI`;
-      reqBox.style.display = 'none';
-    } else if (st.instReq) {
-      badge.className = 'badge badge-red';
-      badge.innerText = `Due: ${formatINR(st.fee)}`;
-      amtText.innerText = formatINR(st.fee);
-      payBtn.style.display = 'block';
-      payBtn.innerText = `Pay ${formatINR(st.fee)} via UPI / Card`;
-      reqBox.style.display = 'block';
-      reqBox.innerHTML = `<p class="muted" style="text-align:center;">⏳ Installment request sent. Waiting for MD/Admin approval.</p>`;
-    } else {
-      badge.className = 'badge badge-red';
-      badge.innerText = `Due: ${formatINR(st.fee)}`;
-      amtText.innerText = formatINR(st.fee);
-      modeText.innerText = 'Full Payment Only';
-      payBtn.style.display = 'block';
-      payBtn.innerText = `Pay ${formatINR(st.fee)} via UPI / Card`;
-      reqBox.style.display = 'block';
-      reqBox.innerHTML = `<button class="btn btn-outline" onclick="requestInstallment()">Request 2-Part Installment</button>`;
-    }
+    document.getElementById('admin-calendar-list').innerHTML = calendarEvents.map((c, cIdx) => `
+      <div class="student-row">
+        <div><strong>${c.title}</strong> <span class="muted">(${c.date})</span></div>
+        <button class="btn btn-danger btn-sm" style="margin:0;" onclick="deleteCalendarItem(${cIdx})">Delete</button>
+      </div>
+    `).join('');
 
     const selectedAttClass = document.getElementById('t-att-class').value;
     const classFiltered = studentsDB.map((s, idx) => ({ s, idx })).filter(item => item.s.cls === selectedAttClass);
@@ -2501,48 +3019,6 @@
         </div>
       `;
     }).join('');
-
-    const searchFilter = safeText(document.getElementById('admin-student-filter').value).toLowerCase();
-    const filteredAdminStudents = searchFilter
-      ? studentsDB.filter(s =>
-          s.admNo.toLowerCase().includes(searchFilter) ||
-          s.name.toLowerCase().includes(searchFilter) ||
-          s.cls.toLowerCase().includes(searchFilter)
-        )
-      : studentsDB;
-
-    document.getElementById('admin-total-students').innerText = studentsDB.length;
-    const adminDisplaySlice = filteredAdminStudents.slice(0, 150);
-    const adminCapNote = filteredAdminStudents.length > 150
-      ? `<p class="muted" style="margin-bottom:6px;">Showing first 150 of ${filteredAdminStudents.length} matching records. Use search box above to find any student.</p>`
-      : '';
-
-    document.getElementById('admin-students-list').innerHTML = adminCapNote + adminDisplaySlice.map((s) => `
-      <div class="student-row">
-        <div>
-          <strong>[Adm: ${s.admNo}] ${s.name} (${s.cls})</strong>
-          <div class="muted">Mob: ${s.mobile} • Pass: ${s.password || 'ups123'} ${s.dob ? '• DOB: ' + s.dob : ''}</div>
-          <div class="muted">${s.bus} • Bus: ${s.busNo} • Driver: ${s.driverName}</div>
-        </div>
-        <div style="text-align:right;">
-          <span class="badge ${s.fee > 0 ? 'badge-red' : 'badge-green'}">${s.fee > 0 ? 'Due: ' + formatINR(s.fee) : 'Paid'}</span>
-          ${s.fee > 0 ? `<br><button class="btn btn-outline btn-sm" style="margin-top:4px;" onclick="showToast('Fee reminder sent to ${s.guardian} (${s.mobile})')">Remind</button>` : ''}
-        </div>
-      </div>
-    `).join('');
-
-    const pendingReqs = studentsDB.map((s, i) => ({ s, i })).filter(item => item.s.instReq && !item.s.instApp);
-    const adminPanel = document.getElementById('admin-installment-panel');
-    if (pendingReqs.length === 0) {
-      adminPanel.innerHTML = `<p class="muted">No pending guardian requests right now.</p>`;
-    } else {
-      adminPanel.innerHTML = pendingReqs.map(item => `
-        <div class="student-row">
-          <div><strong>[Adm: ${item.s.admNo}] ${item.s.name} (${item.s.cls})</strong><p class="muted">Requested installment for ${formatINR(item.s.fee)}</p></div>
-          <button class="btn btn-success btn-sm" onclick="approveInstallment(${item.i})">Approve</button>
-        </div>
-      `).join('');
-    }
   }
 
   function markStudentAtt(idx, status) {
@@ -2627,6 +3103,10 @@
   }
 
   function payFee() {
+    if (!PAYMENT_GATEWAY_ENABLED) {
+      showToast("Online payment gateway abhi active nahi hai. Kripya school counter se sampark karein.");
+      return;
+    }
     if (!enforcePortalAccess('guardian')) return;
     const st = studentsDB[activeStudentIdx];
     if (!st) return;
@@ -2645,6 +3125,5 @@
   renderAll();
   upsInitCloudListener();
 </script>
-
 </body>
 </html>
